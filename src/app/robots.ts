@@ -13,9 +13,13 @@ import { DOCS_URL } from "@/lib/site";
  *   index llms.txt / llms-full.txt / ai.txt for AEO + GEO.
  */
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  // doc.ecodrix.com is its own site: everything public, its own sitemap.
+  // doc.ecodrix.com is its own site: everything public except stray API paths (Search Console 404s), its own sitemap.
   if ((await headers()).get("host")?.startsWith("doc.")) {
-    return { rules: [{ userAgent: "*", allow: "/" }], sitemap: `${DOCS_URL}/sitemap.xml`, host: DOCS_URL };
+    return {
+      rules: [{ userAgent: "*", allow: "/", disallow: ["/v1/api/"] }],
+      sitemap: `${DOCS_URL}/sitemap.xml`,
+      host: DOCS_URL,
+    };
   }
   const aiAgents = [
     "GPTBot",
