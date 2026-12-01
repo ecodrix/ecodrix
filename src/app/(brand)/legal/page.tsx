@@ -4,16 +4,12 @@ import { LEGAL } from "@/lib/legal/config";
 import { LEGAL_DOCS, legalHref } from "@/lib/legal/documents";
 import { pageMetadata } from "@/lib/seo/seo";
 
-export const metadata = {
-  ...pageMetadata({
-    title: "Legal and policies",
-    description:
-      "All ECODrIx legal documents: terms, privacy, cookies, acceptable use, WhatsApp, refunds, pricing, delivery, DPA, sub-processors, security and contact details.",
-    path: "/legal",
-  }),
-  // Out of search like the policies themselves (see legalMetadata).
-  robots: { index: false, follow: true },
-};
+export const metadata = pageMetadata({
+  title: "Legal and policies",
+  description:
+    "All ECODrIx legal documents: terms, privacy, cookies, acceptable use, WhatsApp, refunds, pricing, delivery, DPA, sub-processors, security and contact details.",
+  path: "/legal",
+});
 
 export default function LegalIndexPage() {
   return (
