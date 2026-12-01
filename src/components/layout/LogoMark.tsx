@@ -18,6 +18,7 @@ export function LogoMark({ className, priority }: { className?: string; priority
         <Image
           src="/logo.svg"
           alt=""
+          aria-hidden="true"
           width={500}
           height={500}
           priority={priority}

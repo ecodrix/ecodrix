@@ -40,6 +40,8 @@ export interface ChannelPage {
   icon: "whatsapp" | "globe" | "instagram" | "mail";
   /** SEO title (the root template adds " | ECODrIx"). */
   title: string;
+  /** Full search title, used as-is (no " | ECODrIx" suffix). */
+  seoTitle?: string;
   description: string;
   hero: { title: string; lead: string };
   heroFacts: { icon: GlyphName; label: string }[];

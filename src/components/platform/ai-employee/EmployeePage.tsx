@@ -25,7 +25,7 @@ const BASE = "/platform/ai-employee";
 
 export const employeeMetadata = (p?: EmployeePageData) =>
   p
-    ? pageMetadata({ title: p.title, description: p.description, path: `${BASE}/${p.slug}` })
+    ? pageMetadata({ title: p.title, description: p.description, path: `${BASE}/${p.slug}`, absoluteTitle: p.seoTitle })
     : pageMetadata({ title: HUB.title, description: HUB.description, path: BASE });
 
 const Cards = ({ items }: { items: { title: string; text: string; example?: string }[] }) => (

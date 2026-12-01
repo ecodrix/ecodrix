@@ -11,16 +11,19 @@ export function pageMetadata({
   description,
   path,
   type = "website",
+  absoluteTitle,
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article" | "profile";
+  /** Full <title> without the " | ECODrIx" suffix, for titles that carry their own brand. */
+  absoluteTitle?: string;
 }): Metadata {
   return {
-    title,
+    title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} | ECODrIx`, description, url: path, type, images: ["/opengraph-image"] },
+    openGraph: { title: absoluteTitle ?? `${title} | ECODrIx`, description, url: path, type, images: ["/opengraph-image"] },
   };
 }

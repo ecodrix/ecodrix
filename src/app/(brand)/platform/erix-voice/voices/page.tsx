@@ -13,9 +13,9 @@ import { getBreadcrumbSchema } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/seo";
 
 export const metadata = pageMetadata({
-  title: "ERIX Voices: 37 voices, 11 languages for your business calls",
+  title: "ERIX Voices: 37 voices, 11 languages for calls",
   description:
-    "Listen to eight demo calls and every ERIX voice by name in English, Hindi and Telugu. Pick the voice that sounds like your business; the assistant speaks 11 Indian languages.",
+    "Listen to eight demo calls and every ERIX voice by name in English, Hindi and Telugu. Pick the one that sounds like your business; 11 Indian languages.",
   path: "/platform/erix-voice/voices",
 });
 
