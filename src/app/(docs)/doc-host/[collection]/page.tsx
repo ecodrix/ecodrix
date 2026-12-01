@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
-import { articleHref, articlesIn, collection, HELP_COLLECTIONS, helpHref, KIND_LABEL } from "@/lib/help";
+import { articleHref, articlesIn, collection, HELP_COLLECTIONS, KIND_LABEL } from "@/lib/help";
 import { helpMetadata } from "@/lib/help/meta";
 
 export function generateStaticParams() {
@@ -21,15 +21,6 @@ export default async function HelpCollectionPage({ params }: { params: Promise<{
   const list = articlesIn(c.slug);
   return (
     <div className="mx-auto flex w-full max-w-[880px] flex-col gap-8 px-gutter py-6 lg:py-10">
-      <nav aria-label="Breadcrumb" className="text-[14px] text-subtle">
-        <Link href={helpHref("/")} className="hover:text-foreground">
-          Help
-        </Link>
-        <span aria-hidden> / </span>
-        <span aria-current="page" className="text-foreground">
-          {c.title}
-        </span>
-      </nav>
       <header className="flex items-start gap-4">
         <span className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-accent-muted text-accent">
           <Icon name={c.icon} size={24} />

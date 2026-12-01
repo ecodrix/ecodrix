@@ -53,7 +53,7 @@ export async function SubPageLayout({ module, slug }: { module: string; slug: st
               { name: page.title },
             ]}
           />
-          <h1 className="mt-6 text-[clamp(34px,4.6vw,52px)] leading-[1.06] tracking-[-0.035em]">{page.title}</h1>
+          <h1 className="text-[clamp(34px,4.6vw,52px)] leading-[1.06] tracking-[-0.035em]">{page.title}</h1>
           <p className="mt-5 text-[clamp(16px,1.5vw,19px)] leading-relaxed text-muted-foreground">
             Coming soon. This part of ERIX is not live yet. Request early access and we will tell you when it opens.
           </p>
@@ -107,7 +107,7 @@ export async function SubPageLayout({ module, slug }: { module: string; slug: st
                 { name: page.title },
               ]}
             />
-            <p className="mt-6 flex flex-wrap items-center gap-3">
+            <p className="flex flex-wrap items-center gap-3">
               <ModuleEyebrow m={m} />
               <StatusBadge status={v.status} isNew={v.isNew} />
               <span className="rounded-full bg-sunken px-2 py-0.5 text-[12px] font-semibold text-muted-foreground">
