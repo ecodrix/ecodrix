@@ -106,14 +106,7 @@ export function getWebSiteSchema() {
       "Build Smarter. Grow Faster. Unified business infrastructure platform combining CRM, AI automation and WhatsApp.",
     inLanguage: "en",
     publisher: { "@id": ORG_ID },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${BASE_URL}/platform?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
+    // No SearchAction: Google retired the sitelinks search box, and its ?q= template got crawled as URLs.
   };
 }
 

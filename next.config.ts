@@ -131,6 +131,20 @@ const nextConfig: NextConfig = {
       "whatsapp-policy",
     ];
     return [
+      // One host in Google (Search Console, 1 Dec 2026: www and status served full copies of the site).
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "www\\.ecodrix\\.com" }],
+        destination: "https://ecodrix.com/:path*",
+        permanent: true,
+      },
+      // status.ecodrix.com is the status page only; its root, files, _next and /api stay.
+      {
+        source: "/:path((?!_next/|api/|status-host|.*\\.[a-z0-9]+$).+)",
+        has: [{ type: "host" as const, value: "status\\.ecodrix\\.com" }],
+        destination: "https://ecodrix.com/:path",
+        permanent: true,
+      },
       ...help,
       ...moved,
       ...legal.map((slug) => ({
