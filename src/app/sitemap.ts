@@ -55,16 +55,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    {
-      url: `${BASE_URL}/legal`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
   ];
 
-  // All legal/policy documents (terms, privacy, cookie, AUP, DPA, etc.)
-  const legalRoutes: MetadataRoute.Sitemap = LEGAL_DOCS.map((d) => ({
+  // Policies are noindex (legalMetadata); only the contact page is listed.
+  const legalRoutes: MetadataRoute.Sitemap = LEGAL_DOCS.filter((d) => d.slug === "contact").map((d) => ({
     url: `${BASE_URL}${legalHref(d.slug)}`,
     lastModified: now,
     changeFrequency: "yearly",

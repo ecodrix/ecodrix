@@ -12,13 +12,18 @@ import { pageMetadata } from "@/lib/seo/seo";
    funnels into each "ECODrIx vs X" decision page.
 ─────────────────────────────────────────────────────────────────────── */
 
+// The year comes from the build, so the title never shows last year's (Search Console, 1 Dec 2026: 158 impressions, 1 click).
+const COMPARE_TITLE = `ERIX vs Wati vs AiSensy vs Interakt: Price & Features (${new Date().getFullYear()})`;
+
 export const metadata = {
   ...pageMetadata({
-    title: "WhatsApp CRM comparison: ECODrIx vs Wati and more",
+    title: COMPARE_TITLE,
     description:
-      "Compare ECODrIx (ERIX) with Wati, AiSensy and Interakt. All use Meta's official WhatsApp platform; ERIX adds a CRM, bookings, automation and an AI employee.",
+      "Compare ERIX with Wati, AiSensy, Interakt, Gallabox and DoubleTick: WhatsApp inbox, CRM, bookings, automation and AI side by side. Priced in rupees. Try free.",
     path: "/compare",
   }),
+  // 60 characters already; the " | ECODrIx" suffix would push it past what Google shows.
+  title: { absolute: COMPARE_TITLE },
   keywords: [
     "best whatsapp crm india",
     "whatsapp crm comparison",

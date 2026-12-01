@@ -30,6 +30,7 @@ export function legalMetadata(slug: string): Metadata {
       // A page's own openGraph replaces the root one, so name the image too.
       images: ["/opengraph-image"],
     },
-    robots: { index: true, follow: true },
+    // Policies stay readable but out of search (Search Console, 1 Dec 2026: /legal/subprocessors drew impressions, no clicks); contact stays findable.
+    robots: { index: slug === "contact", follow: true },
   };
 }
