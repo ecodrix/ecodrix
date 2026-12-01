@@ -1,7 +1,7 @@
 /** Run: npx tsx --test src/lib/resources/blog-seo.test.ts */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { absUrl, buildRss, isUpdatedLater, safeHref, splitForCta } from "./blog-seo";
+import { absUrl, buildRss, ctaIconFor, isUpdatedLater, safeHref, splitForCta } from "./blog-seo";
 
 describe("safeHref", () => {
   it("keeps https and site paths, drops the rest", () => {
@@ -70,5 +70,33 @@ describe("buildRss", () => {
     assert.ok(xml.includes("&lt;b&gt;&amp;&quot;x&quot;"));
     assert.ok(xml.includes("<pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>"));
     assert.ok(xml.includes("<link>https://ecodrix.com/blog/a-b</link>"));
+  });
+});
+
+describe("ctaIconFor", () => {
+  it("maps a link to its brand icon", () => {
+    const cases: [string, string][] = [
+      ["https://wa.me/919999999999?text=Hi", "whatsapp"],
+      ["https://api.whatsapp.com/send?phone=1", "whatsapp"],
+      ["https://www.instagram.com/ecodrix", "instagram"],
+      ["https://www.linkedin.com/in/x", "linkedin"],
+      ["https://youtu.be/abc", "youtube"],
+      ["https://www.youtube.com/@x", "youtube"],
+      ["https://x.com/a", "x-twitter"],
+      ["https://twitter.com/a", "x-twitter"],
+      ["https://facebook.com/a", "facebook"],
+      ["https://t.me/a", "telegram"],
+      ["mailto:hi@ecodrix.com", "mail"],
+      ["tel:+919999999999", "phone"],
+      ["/pricing", "arrow-right"],
+      ["https://example.com/wa.me", "arrow-right"],
+      ["https://notx.com/a", "arrow-right"],
+      ["https://evil-wa.me/a", "arrow-right"],
+    ];
+    for (const [href, icon] of cases) assert.equal(ctaIconFor(href), icon, href);
+  });
+  it("safeHref now keeps mailto: and tel:", () => {
+    assert.equal(safeHref("mailto:hi@ecodrix.com"), "mailto:hi@ecodrix.com");
+    assert.equal(safeHref("tel:+919999999999"), "tel:+919999999999");
   });
 });

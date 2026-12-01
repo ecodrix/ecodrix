@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: Props) {
               <header>
                 <Crumbs items={[{ name: "Blog", href: "/blog" }, { name: post.title ?? "Post" }]} />
                 {post.category && (
-                  <p className="mt-8 w-fit rounded-full bg-accent-muted px-2.5 py-0.5 text-[12px] font-semibold text-accent">
+                  <p className="w-fit rounded-full bg-accent-muted px-2.5 py-0.5 text-[12px] font-semibold text-accent">
                     {categoryLabel(post.category)}
                   </p>
                 )}

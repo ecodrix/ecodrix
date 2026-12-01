@@ -1,15 +1,54 @@
 /** Pure helpers for blog SEO: link sanitizer, mid-post CTA split, dates, RSS. No React. */
 
-/** Only https URLs or site paths survive; anything else (javascript:, http:, //host) is dropped. */
+/** Only https URLs, mailto:, tel: or site paths survive; anything else (javascript:, http:, //host) is dropped. */
 export function safeHref(href: unknown): string | null {
   if (typeof href !== "string") return null;
   const h = href.trim();
   if (/^\/(?![/\\])/.test(h) && !/[\u0000-\u001f]/.test(h)) return h;
   try {
     const u = new URL(h);
-    return u.protocol === "https:" ? u.href : null;
+    return ["https:", "mailto:", "tel:"].includes(u.protocol) ? u.href : null;
   } catch {
     return null;
+  }
+}
+
+export type CtaIcon =
+  | "whatsapp"
+  | "instagram"
+  | "linkedin"
+  | "youtube"
+  | "x-twitter"
+  | "facebook"
+  | "telegram"
+  | "mail"
+  | "phone"
+  | "arrow-right";
+
+// Host (and its subdomains) → brand icon for the in-post call-to-action button.
+const CTA_HOSTS: [string, CtaIcon][] = [
+  ["wa.me", "whatsapp"],
+  ["whatsapp.com", "whatsapp"],
+  ["instagram.com", "instagram"],
+  ["linkedin.com", "linkedin"],
+  ["youtube.com", "youtube"],
+  ["youtu.be", "youtube"],
+  ["x.com", "x-twitter"],
+  ["twitter.com", "x-twitter"],
+  ["facebook.com", "facebook"],
+  ["t.me", "telegram"],
+];
+
+/** Icon for a CTA link; site paths and unknown hosts get the default arrow. */
+export function ctaIconFor(href: string): CtaIcon {
+  try {
+    const u = new URL(href, "https://ecodrix.com");
+    if (u.protocol === "mailto:") return "mail";
+    if (u.protocol === "tel:") return "phone";
+    const host = u.hostname.toLowerCase();
+    return CTA_HOSTS.find(([d]) => host === d || host.endsWith(`.${d}`))?.[1] ?? "arrow-right";
+  } catch {
+    return "arrow-right";
   }
 }
 

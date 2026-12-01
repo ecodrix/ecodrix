@@ -77,7 +77,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
       <section data-tone="subtle" className="py-section bg-background pt-10! md:pt-14!">
         <div className="mx-auto w-full px-gutter max-w-[calc(var(--mk-wrap))]">
           <Crumbs items={[{ name: "Compare", href: "/compare" }, { name: `ECODrIx vs ${c.competitor}` }]} />
-          <h1 className="mt-6 max-w-4xl text-[clamp(36px,5vw,56px)] leading-[1.05] tracking-[-0.035em]">
+          <h1 className="max-w-4xl text-[clamp(36px,5vw,56px)] leading-[1.05] tracking-[-0.035em]">
             ECODrIx (ERIX) vs {c.competitor}
           </h1>
           <p className="mt-5 max-w-[64ch] text-[clamp(16px,1.5vw,19px)] leading-relaxed text-muted-foreground">

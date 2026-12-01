@@ -4,7 +4,7 @@ import { Rich } from "@/components/docs/Rich";
 import { HelpBlocks } from "@/components/help/HelpBlocks";
 import { Helpful } from "@/components/help/Helpful";
 import { Icon } from "@/components/icons";
-import { article, articleHref, byKey, collection, HELP_ARTICLES, helpHref, KIND_LABEL } from "@/lib/help";
+import { article, articleHref, byKey, collection, HELP_ARTICLES, KIND_LABEL } from "@/lib/help";
 import { helpMetadata } from "@/lib/help/meta";
 
 type Params = Promise<{ collection: string; article: string }>;
@@ -33,15 +33,6 @@ export default async function HelpArticlePage({ params }: { params: Params }) {
   return (
     <div className="mx-auto w-full max-w-[880px] px-gutter py-6 lg:py-10">
       <article className="flex min-w-0 flex-col gap-8">
-        <nav aria-label="Breadcrumb" className="text-[14px] text-subtle">
-          <Link href={helpHref("/")} className="hover:text-foreground">
-            Help
-          </Link>
-          <span aria-hidden> / </span>
-          <Link href={helpHref(`/${c.slug}`)} className="hover:text-foreground">
-            {c.title}
-          </Link>
-        </nav>
 
         <header className="flex flex-col gap-3">
           <h1 className="font-display text-[clamp(1.9rem,1.4rem+1.8vw,2.7rem)] font-extrabold tracking-[-0.02em] text-balance text-foreground">

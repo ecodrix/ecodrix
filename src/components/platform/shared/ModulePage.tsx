@@ -54,8 +54,10 @@ export function ModuleEyebrow({ m, onNavy }: { m: PlatformModule; onNavy?: boole
   );
 }
 
-/** Visible breadcrumb trail; pair with getBreadcrumbSchema. */
+/** Visible breadcrumb trail; pair with getBreadcrumbSchema. Hidden site-wide (1 Dec 2026): flip to true to show it again. */
+const SHOW_CRUMBS = false;
 export function Crumbs({ items, onNavy }: { items: { name: string; href?: string }[]; onNavy?: boolean }) {
+  if (!SHOW_CRUMBS) return null;
   return (
     <nav aria-label="Breadcrumb">
       <ol

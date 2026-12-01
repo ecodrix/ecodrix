@@ -106,7 +106,7 @@ export function LegalLayout({ doc }: { doc: LegalDoc }) {
       <section data-tone="subtle" className="py-section bg-background pt-10! pb-12! md:pt-14!">
         <div className="mx-auto w-full max-w-wrap px-gutter">
           <Crumbs items={[{ name: "Legal", href: "/legal" }, { name: doc.title }]} />
-          <p className="mt-6 text-[14px] font-semibold text-accent">{doc.pill}</p>
+          <p className="text-[14px] font-semibold text-accent">{doc.pill}</p>
           <h1 className="mt-2 text-[clamp(34px,4.6vw,52px)] leading-[1.06] tracking-[-0.035em]">{doc.title}</h1>
           <p className="mt-4 text-[15px] text-muted-foreground">
             Last updated: <span className="font-semibold text-foreground">{updated}</span>

@@ -35,15 +35,6 @@ export default async function ApiSectionPage({ params }: { params: Params }) {
   const next = DOC_SECTIONS[i + 1];
   return (
     <div className="mx-auto flex w-full max-w-[880px] flex-col gap-10 px-gutter py-6 lg:py-10">
-      <nav aria-label="Breadcrumb" className="text-[14px] text-subtle">
-        <Link href="/api" className="hover:text-foreground">
-          API reference
-        </Link>
-        <span aria-hidden> / </span>
-        <span aria-current="page" className="text-foreground">
-          {DOC_SECTIONS[i].title}
-        </span>
-      </nav>
       <ApiSection s={DOC_SECTIONS[i]} />
       <nav aria-label="More sections" className="flex flex-col gap-3 border-t border-border-soft pt-6 sm:flex-row">
         {prev ? (

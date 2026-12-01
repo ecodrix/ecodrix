@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@/components/icons";
 import { PrimaryCta } from "@/components/marketing/kit";
-import { buttonVariants } from "@/components/ui/button";
-import { isOwnSite, safeHref } from "@/lib/resources/blog-seo";
+import { ARROW_NUDGE, buttonVariants } from "@/components/ui/button";
+import { ctaIconFor, isOwnSite, safeHref } from "@/lib/resources/blog-seo";
 
 type Cta = NonNullable<BlogSummary["callToAction"]>[number];
 
@@ -10,6 +11,8 @@ type Cta = NonNullable<BlogSummary["callToAction"]>[number];
 export function MidCta({ cta }: { cta?: Cta }) {
   const href = safeHref(cta?.href);
   const custom = cta && href && cta.heading && cta.label ? { ...cta, href } : null;
+  const icon = custom ? ctaIconFor(custom.href) : null;
+  const external = custom ? /^https?:/.test(custom.href) && !isOwnSite(custom.href) : false;
   return (
     <aside className="my-10 rounded-[16px] bg-background p-6 sm:p-8" aria-label="Next step">
       <p className="font-sans text-[20px] font-semibold tracking-normal text-foreground">
@@ -24,13 +27,18 @@ export function MidCta({ cta }: { cta?: Cta }) {
         {custom ? (
           <Link
             href={custom.href}
-            {...(custom.href.startsWith("/") || isOwnSite(custom.href) ? {} : { target: "_blank", rel: "noopener" })}
-            className={buttonVariants({ size: "default" })}
+            {...(external ? { target: "_blank", rel: "noopener" } : {})}
+            className={`group ${buttonVariants({ size: "default" })}`}
           >
             {custom.label}
-            {!custom.href.startsWith("/") && !isOwnSite(custom.href) && (
-              <span className="sr-only"> (opens in a new tab)</span>
+            {icon === "arrow-right" ? (
+              <Icon name="arrow-right" role="presentation" variant="line" size={16} className={ARROW_NUDGE} />
+            ) : icon === "mail" || icon === "phone" ? (
+              <Icon name={icon} variant="line" size={16} />
+            ) : (
+              icon && <Icon name={icon} variant="mono" size={16} />
             )}
+            {external && <span className="sr-only"> (opens in a new tab)</span>}
           </Link>
         ) : (
           <PrimaryCta />
