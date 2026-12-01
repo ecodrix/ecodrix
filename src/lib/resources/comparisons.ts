@@ -87,7 +87,7 @@ export const COMPARISONS: Comparison[] = [
     slug: "ecodrix-vs-wati",
     competitor: "Wati",
     description:
-      "ECODrIx (ERIX) vs Wati for Indian SMBs: both use the official WhatsApp API. Wati leads on AI agents and calling; ERIX builds in the CRM, bookings and automation.",
+      "ERIX vs Wati for Indian SMBs: both use the official WhatsApp API. Wati leads on AI agents and calling; ERIX builds in CRM, bookings and automation.",
     tldr: "Wati (by Clare.ai) is a mature WhatsApp Business API platform: a shared team inbox, broadcasts and drip campaigns, no-code chatbots, its Astra AI agent across chat and voice, WhatsApp Business Calling, and Instagram, Messenger and TikTok in the same inbox. For deals and pipeline it syncs with HubSpot, Zoho CRM or Salesforce. ERIX matches the official-API messaging and builds in the system around it: a pipeline, bookings, automations and an AI employee that answers from your own information, in one platform priced in rupees.",
     competitorBestFor:
       "Teams that want the broadest WhatsApp toolkit (AI agents across chat and voice, WhatsApp calling, Instagram and TikTok in one inbox) and already run a CRM such as HubSpot, Zoho or Salesforce.",
@@ -418,7 +418,7 @@ export const COMPARISONS: Comparison[] = [
     slug: "ecodrix-vs-doubletick",
     competitor: "DoubleTick",
     description:
-      "ECODrIx (ERIX) vs DoubleTick: DoubleTick leads on multi-number inboxes and governance for large sales teams; ERIX is one platform with the CRM built in for SMBs.",
+      "ERIX vs DoubleTick: DoubleTick leads on multi-number inboxes and governance for big sales teams; ERIX has the CRM built in for SMBs.",
     tldr: "DoubleTick (by QuickSell, Mumbai) is a mobile-first WhatsApp platform for large sales and support teams: one inbox across hundreds of WhatsApp numbers, team hierarchy, AI agents, SLA tracking, masking of sensitive data, and embedding inside CRMs such as Salesforce, Bitrix24, HubSpot and Zoho with two-way sync. ERIX is aimed at SMBs that don't have a CRM to embed into: the pipeline, bookings and automation come built in.",
     competitorBestFor:
       "Enterprises and large sales teams running many WhatsApp numbers, with an existing CRM and strict governance needs.",

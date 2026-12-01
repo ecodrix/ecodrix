@@ -32,6 +32,7 @@ export function subPageMetadata(module: string, slug: string): Metadata {
     title: page.title,
     description: page.description,
     path: `/platform/${module}/${page.slug}`,
+    absoluteTitle: page.seoTitle,
   });
   return page.soon ? { ...meta, robots: { index: false, follow: true } } : meta;
 }

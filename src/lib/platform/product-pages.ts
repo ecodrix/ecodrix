@@ -32,6 +32,8 @@ export interface SubPage {
   title: string;
   /** Meta description; 120–160 characters. */
   description: string;
+  /** Full search title when it must differ from the h1; used as-is, no " | ECODrIx" suffix. */
+  seoTitle?: string;
   type: "use-case" | "capability" | "guide" | "comparison";
   lead: string;
   /** Coded mock of the related screen (components/product-screens/screens.tsx). */
@@ -296,6 +298,7 @@ export const CRM_PAGES: SubPage[] = [
     title: "ERIX for real estate agents and builders",
     description:
       "For property consultants: portal and ad leads in one pipeline, site visits in IST, WhatsApp follow-ups and an AI employee that knows your listings.",
+    seoTitle: "Real Estate CRM with WhatsApp & Lead Follow-up | ERIX",
     type: "use-case",
     lead: "Built for how property is sold in India: enquiries at night, site visits at the weekend, follow-ups on WhatsApp and a token amount at the end.",
     screen: "pipeline",
@@ -356,7 +359,8 @@ export const CRM_PAGES: SubPage[] = [
     slug: "healthcare",
     title: "ERIX for clinics and healthcare practices",
     description:
-      "For clinics: enquiry forms with consent, appointments in IST with no double bookings, WhatsApp reminders, and medical questions always routed to your own team.",
+      "For clinics: enquiry forms with consent, appointments in IST with no double bookings, WhatsApp reminders, and medical questions routed to your own team.",
+    seoTitle: "WhatsApp CRM for Clinics — Appointment Booking & Reminders | ERIX",
     type: "use-case",
     lead: "Patients ask on WhatsApp, book from a link and expect a reminder. ERIX handles the routine and leaves anything medical to your team.",
     screen: "clinicBooking",
@@ -1073,6 +1077,7 @@ export const CONNECT_PAGES: SubPage[] = [
     title: "Connect the WhatsApp Business API to ERIX",
     description:
       "Step by step: connect your own WhatsApp Business account to ERIX with Meta's Embedded Signup, get templates approved, and reply within WhatsApp's rules.",
+    seoTitle: `WhatsApp Business API Price & Setup Guide India (${new Date().getFullYear()})`,
     type: "guide",
     lead: "Connecting takes a few minutes. Here is the order that works, and the rules WhatsApp sets once you're live.",
     screen: "inbox",

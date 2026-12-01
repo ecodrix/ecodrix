@@ -159,7 +159,7 @@ export function CookieConsent({
       className="fixed inset-x-0 bottom-0 z-300 p-3 sm:p-6"
       role="dialog"
       aria-modal="false"
-      aria-label="Cookie consent"
+      aria-labelledby="cookie-consent-title"
     >
       <div className="mx-auto max-w-3xl rounded-lg border border-border bg-surface p-4 shadow-[var(--shadow-lg)] sm:p-5">
         <div className="flex items-start gap-4">
@@ -169,7 +169,7 @@ export function CookieConsent({
 
           <div className="flex-1">
             <div className="flex items-center justify-between gap-4 mb-2">
-              <h2 className="text-foreground font-bold text-base">We value your privacy</h2>
+              <p id="cookie-consent-title" className="font-display text-foreground font-bold text-base leading-[1.15] tracking-[-0.02em]">We value your privacy</p>
               <button
                 type="button"
                 onClick={rejectNonEssential}

@@ -8,6 +8,7 @@ export const whatsapp: ChannelPage = {
   status: "live",
   icon: "whatsapp",
   title: "AI employee for WhatsApp: answers and books",
+  seoTitle: "AI WhatsApp Chatbot for Business in India | ERIX",
   description:
     "An AI employee on your own WhatsApp Business number. It answers from your facts, books visits and hands the chat to your team when needed.",
   hero: {
