@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { PRIMARY_CTA } from "@/lib/site";
-import { trackEvent } from "@/lib/track";
+import { analyticsConsented } from "@/lib/legal/consent";
+import { isWhatsAppLink, trackEvent } from "@/lib/track";
 
 /**
  * Auto-captures user actions site-wide with zero per-component wiring:
@@ -32,6 +33,12 @@ export function AutoEventTracker() {
 
       const el = target.closest<HTMLElement>("[data-track], a, button, [role='button']");
       if (!el) return;
+
+      // GA4 whatsapp_click; no-op without gtag (dev, no consent). Runs alongside the other tracking below.
+      if (el.tagName === "A" && typeof window.gtag === "function" && analyticsConsented()) {
+        const link = (el as HTMLAnchorElement).href;
+        if (isWhatsAppLink(link)) window.gtag("event", "whatsapp_click", { link_url: link });
+      }
 
       // 1. Explicit data-track
       const explicit = el.getAttribute("data-track");

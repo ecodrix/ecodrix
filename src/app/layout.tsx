@@ -135,9 +135,12 @@ export default function RootLayout({
           }}
         />
         {/* gtag.js loads only after the visitor allows analytics (see GA_LOADER_SCRIPT). */}
-        <Script id="google-tags" strategy="afterInteractive">
-          {GA_LOADER_SCRIPT}
-        </Script>
+        {/* Production builds only: localhost and previews must not send hits to the live GA4 property. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script id="google-tags" strategy="afterInteractive">
+            {GA_LOADER_SCRIPT}
+          </Script>
+        )}
 
         {/* The chat widget's API allows only the real site origin, so localhost and preview hosts skip it (no CORS noise). */}
         <script

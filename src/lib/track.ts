@@ -126,3 +126,14 @@ export function trackEvent(eventName: string, eventType: EventType = "click", da
     // fail-open
   }
 }
+
+/** True for links to WhatsApp (wa.me, api.whatsapp.com, whatsapp.com and its subdomains). */
+export function isWhatsAppLink(href: string): boolean {
+  try {
+    const { protocol, hostname } = new URL(href);
+    if (protocol !== "https:" && protocol !== "http:") return false;
+    return hostname === "wa.me" || hostname === "whatsapp.com" || hostname.endsWith(".whatsapp.com");
+  } catch {
+    return false;
+  }
+}
