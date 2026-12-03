@@ -133,7 +133,7 @@ const groups: { name: string; href: string; icon: GlyphName; ai?: boolean; items
       {
         icon: "phone-call",
         title: "Answers your calls",
-        text: "On your own Indian number, in 11 Indian languages.",
+        text: "Early access. On your own Indian number, in Telugu, Hindi and English. More languages are coming soon.",
       },
       {
         icon: "calendar-check",

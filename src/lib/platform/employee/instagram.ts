@@ -9,7 +9,7 @@ export const instagram: ChannelPage = {
   icon: "instagram",
   title: "AI employee for Instagram DMs",
   description:
-    "How an AI employee answers your Instagram DMs from your own facts, can book visits and hands the chat to your team when needed.",
+    "Coming soon: how an AI employee answers your Instagram DMs from your own facts, can book visits and hands the chat to your team when needed.",
   hero: {
     title: "An AI employee for your Instagram DMs",
     lead: "It answers the direct messages people send to your Business or Creator account, from your own facts, and passes the chat to your team when it should.",

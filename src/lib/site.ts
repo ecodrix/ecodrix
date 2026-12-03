@@ -100,7 +100,7 @@ export const PLATFORM_NAV = [
     status: "live",
     card: {
       headline: "Calls answered, even after hours.",
-      text: "Answers on your own number in 11 Indian languages, books the visit and puts the transcript in your inbox.",
+      text: "Early access: answers on your own number in Telugu, Hindi and English, books the visit and puts the transcript in your inbox.",
     },
     ai: true,
   },

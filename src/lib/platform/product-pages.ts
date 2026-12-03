@@ -419,7 +419,7 @@ export const CRM_PAGES: SubPage[] = [
       {
         heading: "New business in a pipeline",
         body: [
-          "Pick Marketing agency at sign-up and your pipeline starts with stages for agency sales. Form answers land in the first stage, and chats from WhatsApp, Instagram and your website land on the same contact.",
+          "Pick Marketing agency at sign-up and your pipeline starts with stages for agency sales. Form answers land in the first stage, and chats from WhatsApp and your website land on the same contact. Instagram is coming soon.",
         ],
       },
       {

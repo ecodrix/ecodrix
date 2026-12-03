@@ -6,20 +6,21 @@ import { INDIC_FONT } from "./LangTabs";
 import { useVoiceLang } from "./use-voice-lang";
 import type { Lang } from "./voice-calls";
 
-/** The 11 languages in their own scripts; spellings are final. */
-const WORDS = [
-  ["en", "English"],
-  ["hi", "हिन्दी"],
-  ["te", "తెలుగు"],
-  ["ta", "தமிழ்"],
-  ["kn", "ಕನ್ನಡ"],
-  ["ml", "മലയാളം"],
-  ["mr", "मराठी"],
-  ["gu", "ગુજરાતી"],
-  ["bn", "বাংলা"],
-  ["pa", "ਪੰਜਾਬੀ"],
-  ["or", "ଓଡ଼ିଆ"],
+/** The 11 languages in their own scripts; spellings are final. Only the live ones roll; the rest are coming soon (FD-16, 4 Dec 2026). */
+const ALL_WORDS = [
+  ["en", "English", "live"],
+  ["hi", "हिन्दी", "live"],
+  ["te", "తెలుగు", "live"],
+  ["ta", "தமிழ்", "soon"],
+  ["kn", "ಕನ್ನಡ", "soon"],
+  ["ml", "മലയാളം", "soon"],
+  ["mr", "मराठी", "soon"],
+  ["gu", "ગુજરાતી", "soon"],
+  ["bn", "বাংলা", "soon"],
+  ["pa", "ਪੰਜਾਬੀ", "soon"],
+  ["or", "ଓଡ଼ିଆ", "soon"],
 ] as const;
+const WORDS = ALL_WORDS.filter(([, , status]) => status === "live");
 const ROWS = WORDS.length + 1; // a copy of the first word at the end lets the last roll land seamlessly
 const START: Record<Lang, number> = { en: 0, hi: 1, te: 2 };
 const FONT = {
@@ -118,10 +119,10 @@ export function VoiceHeroHead() {
           </span>
           <span className="mt-0.5 block h-[3px] w-full rounded-sm bg-on-navy-link opacity-60 motion-reduce:hidden" />
           <span className="hidden text-[1.18em] leading-[1.4] font-semibold tracking-normal text-on-navy-link motion-reduce:block">
-            11 Indian languages
+            Telugu, Hindi and English
           </span>
         </span>
-        <span className="sr-only"> 11 Indian languages</span>
+        <span className="sr-only"> Telugu, Hindi and English</span>
       </h1>
       <ul aria-hidden="true" className="mt-3 hidden list-none flex-wrap gap-2 motion-reduce:flex" style={INDIC_FONT}>
         {WORDS.map(([l, w]) => (
@@ -133,6 +134,7 @@ export function VoiceHeroHead() {
             {w}
           </li>
         ))}
+        <li className="px-1 py-1.5 text-[14px] text-white/70">More languages coming soon</li>
       </ul>
     </>
   );

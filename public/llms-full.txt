@@ -43,7 +43,7 @@ One job end to end: an enquiry comes in on WhatsApp or a call, gets answered, be
 
 ## Not live yet
 
-- **Voice agent**: in development.
+- **ERIX Voice (phone agent)**: early access, by request. Languages: Telugu, Hindi and English now. Tamil, Kannada, Malayalam and other Indian languages are coming soon.
 - **Connected apps** in Flow (for example spreadsheets): planned for a later version.
 
 ## Pricing

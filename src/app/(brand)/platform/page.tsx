@@ -205,7 +205,7 @@ const LATER = [
 ];
 
 const moreCopy: Record<string, string> = {
-  voice: "An AI assistant that answers your calls, books appointments and puts each call in your inbox.",
+  voice: "In early access: an AI assistant that answers your calls, books appointments and puts each call in your inbox.",
 };
 
 // Which modules are listed (and which are Coming soon) follows admin › Catalog.

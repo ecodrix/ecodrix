@@ -13,9 +13,9 @@ import { getBreadcrumbSchema } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/seo";
 
 export const metadata = pageMetadata({
-  title: "ERIX Voices: 37 voices, 11 languages for calls",
+  title: "ERIX Voices: 37 voices for calls, early access",
   description:
-    "Listen to eight demo calls and every ERIX voice by name in English, Hindi and Telugu. Pick the one that sounds like your business; 11 Indian languages.",
+    "Listen to eight demo calls and every ERIX voice by name in English, Hindi and Telugu. Pick the one that sounds like your business. Early access: Telugu, Hindi and English are live; more languages are coming soon.",
   path: "/platform/erix-voice/voices",
 });
 
@@ -57,8 +57,8 @@ function SectionHead({
 const OPTIONS: { icon: GlyphName; title: string; text: string }[] = [
   {
     icon: "languages",
-    title: "11 Indian languages",
-    text: "English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.",
+    title: "3 languages live, more coming soon",
+    text: "Telugu, Hindi and English are live in early access. Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia are coming soon.",
   },
   {
     icon: "repeat",
@@ -113,14 +113,13 @@ export default function Page() {
           <div className="min-w-0">
             <VoiceHeroHead />
             <p className="mt-3.5 max-w-[34em] font-sans text-[length:clamp(15px,1.5vw,19px)] leading-[1.55] text-pretty text-white/80">
-              ERIX Voice is an AI assistant that answers your business calls in 11 Indian languages. It books
-              appointments, takes messages and tells every caller it is an AI.
+              ERIX Voice is an AI assistant that answers your business calls. It is in early access, live in Telugu, Hindi and English, with more
+              languages coming soon. It books appointments, takes messages and tells every caller it is an AI.
             </p>
             <p className="mt-3 flex max-w-[56ch] items-baseline gap-2.5 text-[13px] leading-snug text-on-navy-link">
               <span aria-hidden="true" className="size-1.5 flex-none -translate-y-0.5 rounded-full bg-ai" />
               <span>
-                These 8 calls are demo recordings made for this page, not customers&apos; calls. You can hear 3 of the
-                11 languages here.
+                These 8 calls are demo recordings made for this page, not customers&apos; calls. You can hear all 3 live languages here.
               </span>
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5 max-[599px]:*:flex-[1_1_100%] min-[1000px]:mt-8">
@@ -175,7 +174,7 @@ export default function Page() {
 
       <CtaBand
         id="voices-cta"
-        title="Hear a call in your own language, then ask for access."
+        title="Hear a call in Telugu, Hindi or English, then ask for early access."
         actions={
           <>
             <PrimaryCta lg />

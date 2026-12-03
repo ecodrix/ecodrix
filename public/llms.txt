@@ -21,7 +21,7 @@ ERIX does one job end to end: every WhatsApp message and call answered, booked a
 
 ## Not live yet
 
-- Voice agent: in development.
+- ERIX Voice (phone agent): early access, by request. Languages: Telugu, Hindi and English now; Tamil, Kannada, Malayalam and other Indian languages are coming soon.
 
 ## Pricing
 
