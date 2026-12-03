@@ -94,7 +94,7 @@ const ITEM_OF: Record<string, string> = {
 
 /**
  * Apply the catalog to a list of modules: Hidden ones drop out; an item shows as
- * available only when staff Listed it AND its version is live. Everything else
+ * available only when staff Listed it AND its version is live (an item the site marks "invite" stays Early access). Everything else
  * shows Coming soon, so going live never announces a module by itself: staff
  * introduce each one on the website when ready (founder, 13 Nov 2026).
  * `items` null or empty (failed read) returns the list untouched.

@@ -26,7 +26,7 @@ const groupsFor = (platform: readonly PlatformNavItem[]): Group[] => [
       ...platform.map((m) => ({
         href: m.href,
         label: m.name,
-        // "New" is left out here: the list is names only; Invite only and Coming soon still show.
+        // "New" is left out here: the list is names only; Early access and Coming soon still show.
         badge: <StatusBadge status={m.status} />,
         disabled: m.status === "soon",
       })),
