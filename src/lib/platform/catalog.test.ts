@@ -180,7 +180,7 @@ describe("resolveByCatalog (AI Employee desks)", () => {
       "Website chat": "soon",
       Instagram: "soon",
       Email: "soon",
-      "Phone calls": "live",
+      "Phone calls": "invite",
     };
     assert.deepEqual(states(null), want);
     assert.deepEqual(states([]), want);
@@ -198,7 +198,7 @@ describe("resolveByCatalog (AI Employee desks)", () => {
       WhatsApp: "live",
       Instagram: "soon",
       Email: "live",
-      "Phone calls": "live",
+      "Phone calls": "invite",
       Messenger: "live",
     });
     assert.equal(states([notLive("connect.voice")])["Phone calls"], "soon");

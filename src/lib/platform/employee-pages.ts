@@ -136,7 +136,7 @@ export const DESKS: Desk[] = [
     name: "Phone calls",
     icon: "phone",
     catalogId: "connect.voice",
-    status: "live",
+    status: "invite",
     blurb:
       "An AI employee for phone calls, in early access: 37 voices, live in Telugu, Hindi and English, on your own Indian number. It books appointments and takes messages.",
     href: "/platform/erix-voice",
