@@ -99,7 +99,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
     category: "infrastructure",
     status: "live",
     description:
-      "ERIX Connect puts the official WhatsApp Business API and phone calls in one live inbox. Meta bills you directly, with no ERIX markup.",
+      "ERIX Connect puts the official WhatsApp Business API in one live inbox, with phone calls in early access. Meta bills you directly, with no ERIX markup.",
     longDescription:
       "Connect your own WhatsApp Business account through Meta's signup. Every chat and call arrives live in one inbox, on the right contact, on your computer and your phone. Instagram, email and website chat are coming soon.",
     features: [
@@ -217,9 +217,9 @@ export const PLATFORM_MODULES: PlatformModule[] = [
     brand: "ERIX Voice",
     name: "ERIX Voice: an AI assistant that answers your calls",
     title: "ERIX Voice: an AI assistant for your calls",
-    tagline: "Every call answered, even when you can't pick up",
+    tagline: "Every call answered, even when you can't pick up. Early access.",
     category: "product",
-    status: "live",
+    status: "invite",
     ai: true,
     description:
       "ERIX Voice is in early access. It answers calls on your own Indian number in Telugu, Hindi and English, books appointments, takes messages and puts every call in your inbox. More languages are coming soon.",
@@ -252,7 +252,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
       },
       {
         title: "Says it is an AI",
-        body: "The first thing a caller hears is that an AI assistant is speaking. The business can't switch this off.",
+        body: "The first thing a caller hears says it is an AI assistant. For example, in English: \"Calls are answered by our AI assistant. You can ask for a person anytime.\" In Telugu: \"మీ call ని మా AI assistant answer చేస్తుంది. ఎప్పుడైనా మా team తో మాట్లాడాలంటే చెప్పండి.\"",
       },
     ],
     steps: [

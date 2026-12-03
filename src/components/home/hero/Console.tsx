@@ -112,6 +112,7 @@ export function Console({
               <span>
                 <b>Suresh K · Phone call</b>
                 <small>{call.st}</small>
+                <span className="call-ea">Early access</span>
               </span>
               <span className="call-t" data-cur="call">
                 {call.t}

@@ -45,7 +45,7 @@ describe("applyCatalog", () => {
 
   it("Voice follows the catalog like the rest: live when Listed, Coming soon when its version is not live", () => {
     const voice = (items: CatalogItem[]) => applyCatalog(PLATFORM_NAV, items).find((m) => m.key === "voice")?.status;
-    assert.equal(voice([item("connect.voice", "listed")]), "live");
+    assert.equal(voice([item("connect.voice", "listed")]), "invite");
     assert.equal(voice([{ ...item("connect.voice", "listed"), live: false }]), "soon");
     assert.equal(voice([item("crm", "listed")]), undefined);
   });

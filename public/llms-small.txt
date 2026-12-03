@@ -1,6 +1,8 @@
 ECODrIx: Indian software company. Builds ERIX, one workspace for businesses that sell over WhatsApp and phone calls. ERIX started August 2025, Tirupati, Andhra Pradesh. Founder: Dhanesh Mekalthuru (Dhanesh M, Erix). Early access via waitlist; pilots set up by the team.
 
-ERIX 1.0 (live): ERIX CRM (contacts, pipeline, forms, appointments), ERIX Connect (official WhatsApp API on your own account with no markup, phone calls, one inbox), ERIX Flow (automations, approvals, "Wait for a reply", AI replies), AI agents (answer from your business info). Coming soon: Instagram, email, website chat, proposals, GST invoices, payment links.
+ERIX 1.0 (live): ERIX CRM (contacts, pipeline, forms, appointments), ERIX Connect (official WhatsApp API on your own account with no markup, phone calls (early access), one inbox), ERIX Flow (automations, approvals, "Wait for a reply", AI replies), AI agents (answer from your business info). Coming soon: Instagram, email, website chat, proposals, GST invoices, payment links.
+
+ERIX Voice (phone agent): early access, by request. Languages: Telugu, Hindi and English now; Tamil, Kannada, Malayalam and other Indian languages are coming soon.
 
 Pricing not published during early access; billed in rupees with GST.
 

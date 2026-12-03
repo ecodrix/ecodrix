@@ -88,7 +88,7 @@ const OPTIONS: { icon: GlyphName; title: string; text: string }[] = [
   {
     icon: "bot",
     title: "Tells callers it is an AI",
-    text: "On by default: the assistant says so at the start of the call. You can switch it off, and the choice is yours.",
+    text: "The call opens by saying so. In English: \"Calls are answered by our AI assistant. You can ask for a person anytime.\" In Telugu: \"మీ call ని మా AI assistant answer చేస్తుంది. ఎప్పుడైనా మా team తో మాట్లాడాలంటే చెప్పండి.\"",
   },
 ];
 

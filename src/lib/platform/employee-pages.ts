@@ -218,7 +218,7 @@ export const HUB = {
     },
     {
       q: "Does it tell customers it is an AI?",
-      a: "On phone calls and in website chat, yes by default, and you can switch it off. On WhatsApp it says it is an AI when a customer asks. Instagram and email are coming soon.",
+      a: "On phone calls and in website chat, it says so at the start. On WhatsApp it says it is an AI when a customer asks. Instagram and email are coming soon.",
     },
     {
       q: "Can it send payment links or move deals between stages?",

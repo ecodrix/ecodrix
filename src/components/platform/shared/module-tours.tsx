@@ -20,7 +20,7 @@ export const MODULE_TOURS: Record<string, { title: string; lead: string; chapter
         module: "ERIX Connect",
         icon: "inbox",
         title: "Every chat in one list, on the right contact",
-        body: "WhatsApp chats and phone calls arrive in one inbox, live. Each lands on its contact, matched by phone, so a customer is one record however they reach you.",
+        body: "WhatsApp chats arrive in one inbox, live, and phone calls join it in early access. Each lands on its contact, matched by phone, so a customer is one record however they reach you.",
         points: [
           "Calls are answered by your team, or by the phone agent in early access, and logged on the contact",
           "Unread counts, a chime, and “Needs you” on chats handed to your team",

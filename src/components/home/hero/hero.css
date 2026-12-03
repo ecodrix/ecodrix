@@ -1230,6 +1230,16 @@
   color: var(--hx-ink3);
   font-size: 12px;
 }
+.hx-call .call-ea {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--hx-blue-soft);
+  color: var(--hx-blue);
+  font-size: 11px;
+  font-weight: 600;
+}
 .hx-call .call-t {
   margin-left: auto;
   align-self: flex-start;

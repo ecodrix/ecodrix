@@ -44,7 +44,7 @@ export const metadata = {
 const PLATFORM_FAQS = [
   {
     q: "What does ERIX include today?",
-    a: "ERIX 1.0 is live with four parts on one customer record. ERIX CRM: contacts, pipeline, forms and appointments. ERIX Connect: the WhatsApp inbox and phone calls. ERIX Flow: automations, templates, approvals, Wait for a reply and AI reply. AI Employee: answers from your own business details and hands the rest to your team. Instagram DMs, email, website chat, Google Calendar and Meet, GST invoices and payment links are coming soon.",
+    a: "ERIX 1.0 is live with four parts on one customer record. ERIX CRM: contacts, pipeline, forms and appointments. ERIX Connect: the WhatsApp inbox and phone calls (early access). ERIX Flow: automations, templates, approvals, Wait for a reply and AI reply. AI Employee: answers from your own business details and hands the rest to your team. Instagram DMs, email, website chat, Google Calendar and Meet, GST invoices and payment links are coming soon.",
   },
   {
     q: "Is there a public ERIX API?",
@@ -70,7 +70,7 @@ const chapters: Chapter[] = [
     module: "ERIX Connect",
     icon: "inbox",
     title: "Every channel lands in one inbox",
-    body: "WhatsApp chats and phone calls arrive in one list, live, each on the right contact. Instagram DMs, email and website chat are coming soon.",
+    body: "WhatsApp chats arrive in one list, live, each on the right contact. Phone calls join it in early access. Instagram DMs, email and website chat are coming soon.",
     points: [
       "Official WhatsApp Business API on your own account: Meta bills you, no ERIX markup",
       "Templates, broadcasts and the 24-hour window handled",
