@@ -37,9 +37,10 @@ const CHANNELS = [
   { id: "connect.telegram", label: "Telegram", icon: "telegram", fallback: null },
 ] as const;
 
-const beam = (it: { label: string; icon: IconName; soon?: boolean }): BeamItem => ({
+const beam = (it: { label: string; icon: IconName; soon?: boolean; early?: boolean }): BeamItem => ({
   label: it.label,
   soon: it.soon,
+  early: it.early,
   brand: isBrandName(it.icon),
   glyph: isBrandName(it.icon) ? <Icon name={it.icon} size={18} /> : <Icon name={it.icon} size={18} variant="duo" />,
 });

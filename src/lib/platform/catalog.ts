@@ -52,7 +52,7 @@ function view(hit: CatalogItem, now: number, own?: ModuleStatus | null) {
 }
 
 /**
- * One catalog item's website state by id: "live", "soon", or null when staff hid it.
+ * One catalog item's website state by id: "live", "soon", "invite" or null when staff hid it.
  * A failed read returns `fallback`, so the site never breaks.
  */
 export function itemStatus(
@@ -94,9 +94,10 @@ const ITEM_OF: Record<string, string> = {
 
 /**
  * Apply the catalog to a list of modules: Hidden ones drop out; an item shows as
- * available only when staff Listed it AND its version is live (an item the site marks "invite" stays Early access). Everything else
- * shows Coming soon, so going live never announces a module by itself: staff
- * introduce each one on the website when ready (founder, 13 Nov 2026).
+ * available only when staff Listed it AND its version is live (an item the site
+ * marks "invite" stays Early access). Everything else shows Coming soon, so
+ * going live never announces a module by itself: staff introduce each one on
+ * the website when ready (founder, 13 Nov 2026).
  * `items` null or empty (failed read) returns the list untouched.
  */
 export function applyCatalog<T extends { key: string; status: ModuleStatus; summary: string }>(
