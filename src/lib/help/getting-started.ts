@@ -45,7 +45,7 @@ export const GETTING_STARTED: HelpArticle[] = [
             text: "Connect WhatsApp now, or select **Skip for now** and do it later from **Channels**. Then select **Finish setup**.",
             shot: {
               src: "gs-4-channels",
-              alt: "Step 3 of onboarding: Connect WhatsApp and Instagram, with Finish setup highlighted.",
+              alt: "Step 3 of onboarding: Connect WhatsApp, with Finish setup highlighted.",
             },
           },
           {

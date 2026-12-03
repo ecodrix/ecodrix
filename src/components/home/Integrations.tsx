@@ -56,7 +56,7 @@ export async function ChannelBeam({ tone }: { tone?: "plain" | "subtle" }) {
     : "";
   const early = channels.filter((c) => c.early).map((c) => c.label);
   const earlyLine = early.length
-    ? ` ${new Intl.ListFormat("en", { type: "conjunction" }).format(early)} ${early.length > 1 ? "are" : "is"} in early access.`
+    ? ` Early access: ${new Intl.ListFormat("en", { type: "conjunction" }).format(early)}.`
     : "";
   return (
     <MkSection
