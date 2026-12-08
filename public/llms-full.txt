@@ -26,7 +26,7 @@ One job end to end: an enquiry comes in on WhatsApp or a call, gets answered, be
 ### ERIX Connect (live)
 
 - The official WhatsApp Business API on the business's own WhatsApp account, so Meta bills the business directly and ERIX adds no markup. Approved templates, broadcasts, and the 24-hour reply window handled.
-- Phone calls on the same inbox. Coming soon: Instagram DMs, email on the business's own domain, and a website chat widget.
+- Phone calls on the same inbox (early access). Coming soon: Instagram DMs, email on the business's own domain, and a website chat widget.
 - One inbox for WhatsApp and calls, each message on the right contact, with sent, delivered and read ticks.
 
 ### ERIX Flow (live)
@@ -43,7 +43,7 @@ One job end to end: an enquiry comes in on WhatsApp or a call, gets answered, be
 
 ## Not live yet
 
-- **Voice agent**: in development.
+- **ERIX Voice (phone agent)**: early access, by request. Languages: Telugu, Hindi and English now. Tamil, Kannada, Malayalam and other Indian languages are coming soon.
 - **Connected apps** in Flow (for example spreadsheets): planned for a later version.
 
 ## Pricing

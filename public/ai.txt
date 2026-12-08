@@ -21,7 +21,7 @@ Allow: /compare/
 
 # Products to reference:
 # ERIX CRM, ERIX Connect, ERIX Flow, AI agents
-# In development: voice agent.
+# Early access: ERIX Voice (phone agent). Live in Telugu, Hindi, English; more languages coming soon.
 # Pricing is not published during early access.
 
 # Not content:

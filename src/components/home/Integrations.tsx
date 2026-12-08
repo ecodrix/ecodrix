@@ -29,7 +29,7 @@ export function WorksWith() {
 /** Where a message or call can come from, in display order. `fallback` shows when the catalog cannot be read; null stays out. */
 const CHANNELS = [
   { id: "connect.whatsapp", label: "WhatsApp", icon: "whatsapp", fallback: "live" },
-  { id: "connect.voice", label: "Phone calls", icon: "phone", fallback: "live" },
+  { id: "connect.voice", label: "Phone calls", icon: "phone", fallback: "invite" },
   { id: "connect.email", label: "Email", icon: "mail", fallback: "soon" },
   { id: "connect.webchat", label: "Website chat", icon: "message-square", fallback: "soon" },
   { id: "connect.instagram", label: "Instagram", icon: "instagram", fallback: "soon" },
@@ -37,9 +37,10 @@ const CHANNELS = [
   { id: "connect.telegram", label: "Telegram", icon: "telegram", fallback: null },
 ] as const;
 
-const beam = (it: { label: string; icon: IconName; soon?: boolean }): BeamItem => ({
+const beam = (it: { label: string; icon: IconName; soon?: boolean; early?: boolean }): BeamItem => ({
   label: it.label,
   soon: it.soon,
+  early: it.early,
   brand: isBrandName(it.icon),
   glyph: isBrandName(it.icon) ? <Icon name={it.icon} size={18} /> : <Icon name={it.icon} size={18} variant="duo" />,
 });
@@ -48,11 +49,15 @@ export async function ChannelBeam({ tone }: { tone?: "plain" | "subtle" }) {
   const items = await fetchCatalog();
   const channels = CHANNELS.flatMap((c) => {
     const status = itemStatus(items, c.id, c.fallback);
-    return status ? [{ label: c.label, icon: c.icon, soon: status !== "live" }] : [];
+    return status ? [{ label: c.label, icon: c.icon, soon: status === "soon", early: status === "invite" }] : [];
   });
   const soon = channels.filter((c) => c.soon).map((c) => c.label);
   const soonLine = soon.length
     ? ` ${new Intl.ListFormat("en", { type: "conjunction" }).format(soon)} ${soon.length > 1 ? "are" : "is"} coming soon.`
+    : "";
+  const early = channels.filter((c) => c.early).map((c) => c.label);
+  const earlyLine = early.length
+    ? ` Early access: ${new Intl.ListFormat("en", { type: "conjunction" }).format(early)}.`
     : "";
   return (
     <MkSection
@@ -60,7 +65,7 @@ export async function ChannelBeam({ tone }: { tone?: "plain" | "subtle" }) {
       tone={tone}
       kicker="One place for every enquiry"
       title="Every message and call in. Every outcome out."
-      lead={`Messages and calls land in ERIX, and the next step happens on its own: the lead is in your pipeline, the visit is booked and the follow-up is set.${soonLine}`}
+      lead={`Messages and calls land in ERIX, and the next step happens on its own: the lead is in your pipeline, the visit is booked and the follow-up is set.${soonLine}${earlyLine}`}
     >
       <IntegrationBeam
         mark={<ErixMarkSvg label="ERIX" />}

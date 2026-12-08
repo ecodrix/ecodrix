@@ -315,7 +315,7 @@ export const SCRIPT: [number, Act[]][] = [
         t: "doing",
         text: "Answering a call from Suresh",
         k: "answer",
-        cap: "A call comes in. Riya picks up.",
+        cap: "A call comes in. Riya picks up. Phone calls are in early access.",
         id: "sk",
       },
     ],

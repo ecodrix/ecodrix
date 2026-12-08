@@ -136,9 +136,9 @@ export const DESKS: Desk[] = [
     name: "Phone calls",
     icon: "phone",
     catalogId: "connect.voice",
-    status: "live",
+    status: "invite",
     blurb:
-      "An AI employee for phone calls: 37 voices in 11 languages, on your own Indian number. It books appointments and takes messages.",
+      "An AI employee for phone calls, in early access: 37 voices, live in Telugu, Hindi and English, on your own Indian number. It books appointments and takes messages.",
     href: "/platform/erix-voice",
   },
   // Hidden in the catalog today: null fallback keeps them out until staff list them.
@@ -218,7 +218,7 @@ export const HUB = {
     },
     {
       q: "Does it tell customers it is an AI?",
-      a: "On phone calls and in website chat, yes by default, and you can switch it off. On WhatsApp, Instagram and email it says it is an AI when a customer asks.",
+      a: "On phone calls and in website chat, it says so at the start. On WhatsApp it says it is an AI when a customer asks. Instagram and email are coming soon.",
     },
     {
       q: "Can it send payment links or move deals between stages?",

@@ -60,7 +60,7 @@ export const RELEASES: Release[] = [
       {
         icon: "sparkles",
         title: "One AI agent, every channel",
-        text: "AI replies on WhatsApp, Instagram, Messenger, Telegram, email and webchat, with human handoff, WhatsApp's 24-hour rule and per-conversation caps.",
+        text: "AI replies on WhatsApp, Telegram, email and webchat (Instagram and Messenger: coming soon), with human handoff, WhatsApp's 24-hour rule and per-conversation caps.",
       },
       {
         icon: "bot",
@@ -86,7 +86,7 @@ export const RELEASES: Release[] = [
       {
         icon: "inbox",
         title: "One inbox",
-        text: "Media on Telegram, Instagram and Messenger. Every inbound message is linked to its lead, and each member has their own read state.",
+        text: "Media on Telegram and Messenger (Instagram: coming soon). Every inbound message is linked to its lead, and each member has their own read state.",
       },
       {
         icon: "users",
@@ -157,7 +157,7 @@ export const RELEASES: Release[] = [
       {
         icon: "image",
         title: "Instagram publishing",
-        text: "Post images, reels and carousels to Instagram from ERIX.",
+        text: "Post images, reels and carousels to Instagram from ERIX. Coming soon, after Meta review.",
       },
       { icon: "message-circle", title: "WhatsApp inbox", text: "Delete one conversation or many at once." },
     ],
@@ -185,7 +185,7 @@ export const RELEASES: Release[] = [
       {
         icon: "send",
         title: "Instagram and Telegram",
-        text: "Monthly messaging limits per plan, and automations that reply to Instagram comments.",
+        text: "Monthly messaging limits per plan, and, coming soon, automations that reply to Instagram comments.",
       },
       {
         icon: "list-checks",

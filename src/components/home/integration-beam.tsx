@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 
 /** `glyph` is drawn by the server (ChannelBeam), so no icon data ships with
  *  the beam; `brand` marks a third-party mark (white chip); `soon` adds the
- *  "Coming soon" badge. */
-export type BeamItem = { label: string; brand?: boolean; glyph: ReactNode; soon?: boolean };
+ *  "Coming soon" badge, `early` the "Early access" one. */
+export type BeamItem = { label: string; brand?: boolean; glyph: ReactNode; soon?: boolean; early?: boolean };
 /** One wire: which side of ERIX it is on and its row (0 = top), for the wave's timing. */
 type Wire = { k: string; d: string; side: "in" | "out"; r: number };
 const row = (r: number) => ({ "--r": r }) as CSSProperties;
@@ -132,6 +132,7 @@ export function IntegrationBeam({
       </span>
       <span>{it.label}</span>
       {it.soon && <StatusBadge status="soon" plain />}
+      {it.early && <StatusBadge status="invite" plain />}
     </span>
   );
 

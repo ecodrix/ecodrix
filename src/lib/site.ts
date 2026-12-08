@@ -44,7 +44,7 @@ export type ModuleStatus = "live" | "soon" | "invite";
 export const STATUS_LABEL: Record<ModuleStatus, string> = {
   live: "Live",
   soon: "Coming soon",
-  invite: "Invite only",
+  invite: "Early access",
 };
 
 /**
@@ -75,7 +75,7 @@ export const PLATFORM_NAV = [
     status: "live",
     card: {
       headline: "WhatsApp and calls in one inbox, on the right contact.",
-      text: "The official WhatsApp API on your own number, plus phone calls. Instagram DMs, email and website chat are coming soon.",
+      text: "The official WhatsApp API on your own number, plus phone calls (early access). Instagram DMs, email and website chat are coming soon.",
     },
   },
   {
@@ -97,10 +97,10 @@ export const PLATFORM_NAV = [
     name: "ERIX Voice",
     href: "/platform/erix-voice",
     summary: "An AI assistant that answers your business calls.",
-    status: "live",
+    status: "invite",
     card: {
       headline: "Calls answered, even after hours.",
-      text: "Answers on your own number in 11 Indian languages, books the visit and puts the transcript in your inbox.",
+      text: "Early access: answers on your own number in Telugu, Hindi and English, books the visit and puts the transcript in your inbox.",
     },
     ai: true,
   },

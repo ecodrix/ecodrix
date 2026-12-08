@@ -32,7 +32,7 @@ export function VoiceSamples() {
     <MkSection
       id="hear-it"
       kicker={<ListenChip />}
-      title="Every call answered, in your caller's language"
+      title="Every call answered, in Telugu, Hindi or English"
       lead="Eight calls a small business gets every week. Pick a language and press play."
     >
       <VoiceGallery limit={4} />

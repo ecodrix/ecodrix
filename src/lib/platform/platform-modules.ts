@@ -99,7 +99,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
     category: "infrastructure",
     status: "live",
     description:
-      "ERIX Connect puts the official WhatsApp Business API and phone calls in one live inbox. Meta bills you directly, with no ERIX markup.",
+      "ERIX Connect puts the official WhatsApp Business API in one live inbox, with phone calls in early access. Meta bills you directly, with no ERIX markup.",
     longDescription:
       "Connect your own WhatsApp Business account through Meta's signup. Every chat and call arrives live in one inbox, on the right contact, on your computer and your phone. Instagram, email and website chat are coming soon.",
     features: [
@@ -217,18 +217,18 @@ export const PLATFORM_MODULES: PlatformModule[] = [
     brand: "ERIX Voice",
     name: "ERIX Voice: an AI assistant that answers your calls",
     title: "ERIX Voice: an AI assistant for your calls",
-    tagline: "Every call answered, even when you can't pick up",
+    tagline: "Every call answered, even when you can't pick up. Early access.",
     category: "product",
-    status: "live",
+    status: "invite",
     ai: true,
     description:
-      "ERIX Voice answers calls on your own Indian number in 11 Indian languages, books appointments, takes messages and puts every call in your inbox.",
+      "ERIX Voice is in early access. It answers calls on your own Indian number in Telugu, Hindi and English, books appointments, takes messages and puts every call in your inbox. More languages are coming soon.",
     longDescription:
       "The assistant picks up on your own business number, tells the caller it is an AI assistant, and gets on with the job: booking a visit, taking a message or a callback request, or passing the call to your team during business hours. Every call lands in your Inbox with a transcript and a summary.",
     features: [
       {
         title: "Answers on your own number",
-        body: "Callers ring the Indian number you already use. The assistant picks up in 11 Indian languages and switches when the caller does.",
+        body: "Callers ring the Indian number you already use. The assistant picks up in Telugu, Hindi or English and switches when the caller does. Tamil, Kannada, Malayalam and other Indian languages are coming soon.",
       },
       {
         title: "Books appointments",
@@ -252,7 +252,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
       },
       {
         title: "Says it is an AI",
-        body: "The first thing a caller hears is that an AI assistant is speaking. The business can't switch this off.",
+        body: "The first thing a caller hears says it is an AI assistant. For example, in English: \"Calls are answered by our AI assistant. You can ask for a person anytime.\" In Telugu: \"మీ call ని మా AI assistant answer చేస్తుంది. ఎప్పుడైనా మా team తో మాట్లాడాలంటే చెప్పండి.\"",
       },
     ],
     steps: [
@@ -263,7 +263,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
     faqs: [
       {
         q: "Which languages does it speak?",
-        a: "Eleven: English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. It switches language when the caller does.",
+        a: "Three are live in early access: Telugu, Hindi and English. It switches language when the caller does. Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia are coming soon.",
       },
       {
         q: "Will callers know it is an AI?",
@@ -275,7 +275,7 @@ export const PLATFORM_MODULES: PlatformModule[] = [
       },
       {
         q: "Whose voices are these?",
-        a: "They are ERIX voices: 37 of them, each speaking all 11 languages. You pick one in the assistant's voice settings and can hear it before it takes a call.",
+        a: "They are ERIX voices: 37 of them. You pick one in the assistant's voice settings and can hear it before it takes a call.",
       },
       {
         q: "How much does it cost?",

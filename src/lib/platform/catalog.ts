@@ -41,17 +41,18 @@ export function isNewBadge(liveSince: string | null | undefined, now = Date.now(
 }
 
 /** What a page needs to know about one item; `available` follows decision 1.33. */
-function view(hit: CatalogItem, now: number) {
+function view(hit: CatalogItem, now: number, own?: ModuleStatus | null) {
   const available = hit.status === "listed" && hit.live !== false;
+  // An item the site marks "invite" (early access) stays invite while Listed; the catalog never promotes it to Live.
   return {
-    status: (available ? "live" : "soon") as ModuleStatus,
+    status: (available ? (own === "invite" ? "invite" : "live") : "soon") as ModuleStatus,
     isNew: available && isNewBadge(hit.liveSince, now),
     marketing: hit.marketing ?? null,
   };
 }
 
 /**
- * One catalog item's website state by id: "live", "soon", or null when staff hid it.
+ * One catalog item's website state by id: "live", "soon", "invite" or null when staff hid it.
  * A failed read returns `fallback`, so the site never breaks.
  */
 export function itemStatus(
@@ -62,7 +63,7 @@ export function itemStatus(
 ): ModuleStatus | null {
   if (!items?.length) return fallback;
   const hit = items.find((i) => i.id === id);
-  return hit ? view(hit, now).status : null;
+  return hit ? view(hit, now, fallback).status : null;
 }
 
 /**
@@ -93,9 +94,10 @@ const ITEM_OF: Record<string, string> = {
 
 /**
  * Apply the catalog to a list of modules: Hidden ones drop out; an item shows as
- * available only when staff Listed it AND its version is live. Everything else
- * shows Coming soon, so going live never announces a module by itself: staff
- * introduce each one on the website when ready (founder, 13 Nov 2026).
+ * available only when staff Listed it AND its version is live (an item the site
+ * marks "invite" stays Early access). Everything else shows Coming soon, so
+ * going live never announces a module by itself: staff introduce each one on
+ * the website when ready (founder, 13 Nov 2026).
  * `items` null or empty (failed read) returns the list untouched.
  */
 export function applyCatalog<T extends { key: string; status: ModuleStatus; summary: string }>(
@@ -108,7 +110,7 @@ export function applyCatalog<T extends { key: string; status: ModuleStatus; summ
     const hit = items.find((i) => i.id === ITEM_OF[m.key]);
     if (!ITEM_OF[m.key]) return [m];
     if (!hit) return [];
-    const v = view(hit, now);
+    const v = view(hit, now, m.status);
     return [{ ...m, status: v.status, isNew: v.isNew, summary: v.marketing?.summary?.trim() || m.summary }];
   });
 }
@@ -118,7 +120,7 @@ export async function getModuleView(slug: string, staticStatus: ModuleStatus, no
   const items = await fetchCatalog();
   const hit = items?.length ? items.find((i) => i.id === ITEM_OF[slug.replace(/^erix-/, "")]) : undefined;
   if (!hit) return { status: staticStatus, isNew: false, marketing: null };
-  return view(hit, now);
+  return view(hit, now, staticStatus);
 }
 
 /** The Platform menu list for server components, from the catalog (ISR 300 s) with the static fallback. */
