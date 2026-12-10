@@ -55,6 +55,7 @@ const API_ICON: Record<string, IconName> = {
   Automation: "workflow",
   Messaging: "message-circle",
   Platform: "layout-grid",
+  "Connect ERIX (MCP)": "plug",
 };
 
 export function buildDocsNav(): DocsNav {
