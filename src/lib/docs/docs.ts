@@ -2,6 +2,7 @@
  * ERIX API docs content (moved from the API server's /docs). Public API and SDK
  * only. In text, `code` is inline code, **bold** is bold and [label](href) a link.
  */
+import { MCP_SECTIONS } from "./mcp";
 
 export type DocBlock =
   | { kind: "p"; text: string }
@@ -1683,6 +1684,7 @@ export const DOC_SECTIONS: DocSection[] = [
       },
     ],
   },
+  ...MCP_SECTIONS,
 ];
 
 const plain = (text: string) => text.replace(/\*\*|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
