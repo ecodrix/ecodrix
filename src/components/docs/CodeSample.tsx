@@ -55,13 +55,18 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
-/** A code block; with `ts` + `curl` tabs it follows the page's language choice. */
-export function CodeSample({ sample }: { sample: Sample }) {
+/** A code block; with `ts` + `curl` tabs it follows the page's language choice. `output`: what a sample printed. */
+export function CodeSample({ sample, tone = "code" }: { sample: Sample; tone?: "code" | "output" }) {
   const lang = useSyncExternalStore(subscribe, snapshot, () => "ts");
   const tabbed = sample.tabs.length > 1;
   const active = sample.tabs.find((t) => t.lang === lang) ?? sample.tabs[0];
   return (
-    <figure className="overflow-hidden rounded-[12px] border border-white/10 bg-[#0e1424] text-white">
+    <figure
+      className={cn(
+        "overflow-hidden rounded-[12px] border text-white",
+        tone === "output" ? "border-dashed border-white/20 bg-[#182038]" : "border-white/10 bg-[#0e1424]",
+      )}
+    >
       <figcaption className="flex items-center justify-between gap-2 border-b border-white/10 px-3 py-1.5">
         {tabbed ? (
           <div role="tablist" aria-label={`${sample.label}: code language`} className="flex gap-1">

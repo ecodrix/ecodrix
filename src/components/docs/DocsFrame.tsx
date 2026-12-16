@@ -40,7 +40,8 @@ export function DocsFrame({
     setSeen(path);
     setOpen(false);
   }
-  const groups = path === "/api" || path.startsWith("/api/") ? nav.api : nav.help;
+  const under = (base: string) => path === base || path.startsWith(`${base}/`);
+  const groups = under("/api") ? nav.api : under("/store") ? nav.store : nav.help;
   const close = () => setOpen(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
 

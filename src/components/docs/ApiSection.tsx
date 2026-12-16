@@ -14,7 +14,7 @@ const METHOD: Record<string, string> = {
   DELETE: "bg-error-subtle text-error",
 };
 
-function Anchor({ id, label }: { id: string; label: string }) {
+export function Anchor({ id, label }: { id: string; label: string }) {
   return (
     <a
       href={`#${id}`}
@@ -26,7 +26,8 @@ function Anchor({ id, label }: { id: string; label: string }) {
   );
 }
 
-function Block({ block }: { block: DocBlock }) {
+/** One prose block (paragraph, list, note, table, endpoint); the store docs reuse it. */
+export function Block({ block }: { block: DocBlock }) {
   switch (block.kind) {
     case "p":
       return (
