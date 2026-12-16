@@ -8,6 +8,8 @@
  * The env file sets ERIX_STORE_URL (localhost only) and one store key per fixture:
  * KEY_MAIN (unlocked), KEY_LOCKED (locked to "acme"), KEY_REVOKED, KEY_PAUSED (project
  * suspended), KEY_RATE (20 requests a minute) and KEY_SMALL (1 KB values, 2 keys).
+ * Make it with `bash ../erix-store/scripts/store-docs-fixtures.sh` (local store running);
+ * it writes ~/.config/erix/store-docs.env, outside any git checkout.
  * ERIX_STORE_SDK points at the client package (default ../erix-store/sdk). Keys reach
  * the samples through the environment only and are never printed.
  */
