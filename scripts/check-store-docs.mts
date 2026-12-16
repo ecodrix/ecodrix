@@ -124,7 +124,8 @@ function tsProgram(ex: StoreExample, rename: (s: string) => string): string {
   return rename(`${imports.join("\n")}\n${STORE_CLIENT}\n\n${body.trim()}\n\nawait store.close();\n`);
 }
 
-function run(cmd: string, argv: string[], key: string, label: string) {
+/** cURL gets the two values (STORE_HTTP_URL, STORE_KEY); TypeScript the one-line ERIX_STORE_URL for `ns`. */
+function run(cmd: string, argv: string[], key: string, label: string, ns: string) {
   const r = spawnSync(cmd, argv, {
     cwd: WORK,
     encoding: "utf8",
@@ -133,8 +134,9 @@ function run(cmd: string, argv: string[], key: string, label: string) {
       NODE_ENV: "development",
       PATH: process.env.PATH,
       HOME: process.env.HOME,
-      ERIX_STORE_URL: STORE_URL,
-      ERIX_STORE_API_KEY: key,
+      STORE_HTTP_URL: STORE_URL,
+      STORE_KEY: key,
+      ERIX_STORE_URL: `erix://${ns}:${key}@${new URL(STORE_URL).host}?tls=false`,
     },
   });
   // A cURL sample may end on a non-zero code on purpose (a timed-out stream); judge it by its output.
@@ -175,12 +177,12 @@ for (const ex of examples) {
     try {
       let raw: string;
       if (variant === "curl") {
-        raw = run("bash", ["-c", rename(ex.curl)], key, `${ex.id} (curl)`);
+        raw = run("bash", ["-c", rename(ex.curl)], key, `${ex.id} (curl)`, fresh ? `acme_${nonce}` : "acme");
       } else {
         const file = `${ex.id}.mts`;
         writeFileSync(join(WORK, file), tsProgram(ex, rename));
         files.push(file);
-        raw = run(process.execPath, [file], key, file);
+        raw = run(process.execPath, [file], key, file, fresh ? `acme_${nonce}` : "acme");
       }
       out[variant] = clean(unrename(raw));
     } catch (err) {

@@ -2,7 +2,7 @@
  * erix-store developer docs (doc.ecodrix.com/store): how a project calls the store
  * with a key from the ECODrIx admin panel. Public facts only. Never put operator
  * commands, internal hosts, real keys or real tenant names here: samples use the
- * key erix_st_xxx, the URL from $ERIX_STORE_URL and the namespace "acme".
+ * key erix_st_xxx, the URL from $STORE_HTTP_URL and the namespace "acme".
  *
  * Every runnable sample is executed against a local store by
  * `scripts/check-store-docs.mts`, which also writes the real output of each one to
@@ -63,25 +63,23 @@ export function storeOutput(id: string): { ts: string; curl: string } {
 /** The client every TypeScript sample after the Quickstart starts from. */
 export const STORE_CLIENT = `import { createStore } from "@ecodrix/erix-store";
 
-const store = createStore({
-  url: process.env.ERIX_STORE_URL!,
-  apiKey: process.env.ERIX_STORE_API_KEY!,
-  tenant: "acme",
-});`;
+const store = createStore(); // reads ERIX_STORE_URL`;
 
 /** The same client for a process that subscribes: it waits for the WebSocket. */
-const STORE_CLIENT_WS = STORE_CLIENT.replace('tenant: "acme",', 'tenant: "acme",\n  transport: "ws",');
+const STORE_CLIENT_WS = `import { createStore } from "@ecodrix/erix-store";
+
+const store = createStore({ url: process.env.ERIX_STORE_URL!, transport: "ws" });`;
 
 export const STORE_PACKAGE = "@ecodrix/erix-store";
-export const STORE_MIN_VERSION = "1.0.3";
+export const STORE_MIN_VERSION = "1.1.0";
 
-const HEADERS = `  -H "x-erix-key: $ERIX_STORE_API_KEY" \\
+const HEADERS = `  -H "x-erix-key: $STORE_KEY" \\
   -H "x-tenant-id: acme" \\`;
 
 /** One cURL call with the standard headers. `body` is sent as JSON in single quotes. */
 function curl(path: string, body?: unknown, method?: string): string {
   const m = method ? ` -X ${method}` : "";
-  const head = `curl -s -w '\\n'${m} "$ERIX_STORE_URL${path}" \\\n${HEADERS}`;
+  const head = `curl -s -w '\\n'${m} "$STORE_HTTP_URL${path}" \\\n${HEADERS}`;
   if (body === undefined) return head.replace(/ \\$/, "");
   return `${head}\n  -H "content-type: application/json" \\\n  -d '${JSON.stringify(body)}'`;
 }
@@ -108,28 +106,31 @@ const quickstart: StorePage = {
       "erix-store is ECODrIx's fast data service: keys and values, hashes, lists, sets, a cache, job queues and pub/sub. Your server calls it over HTTP or with the TypeScript client `@ecodrix/erix-store`. A queued job is safe on disk once `add` returns. Keys and cache entries are saved every few minutes, so keep them for fast state you can rebuild, not as your only copy.",
     ),
     h2("get-a-key", "1. Get a key from your admin"),
-    p("Keys come only from your ECODrIx admin, who creates them in the admin panel. There is no sign-up. Ask for:"),
-    {
-      kind: "list",
-      items: [
-        "**The store URL.**",
-        "**A key** that starts with `erix_st_`. Your admin sees it once, so put it straight into your secret manager.",
-        "**The `x-tenant-id` to use**, if the key is locked to one. Otherwise choose your own, such as your project or customer id. These pages use `acme`.",
-      ],
-    },
-    h2("set-env", "2. Put them in your server's environment"),
     p(
-      "Only on the server. Never in browser code, a mobile app or a `NEXT_PUBLIC_*` variable: anyone who opens the page could read the key.",
+      "Keys come only from your ECODrIx admin, who creates them in the admin panel. There is no sign-up. Your admin gives you a **connection URL**, one line like `REDIS_URL`: `erix://<namespace>:<key>@<host>`. The namespace is your `x-tenant-id` (these pages use `acme`); the key starts with `erix_st_`. Your admin sees it once, so put it straight into your secret manager.",
+    ),
+    h2("set-env", "2. Put it in your server's environment"),
+    p(
+      "Only on the server. Never in browser code, a mobile app or a `NEXT_PUBLIC_*` variable: anyone who opens the page could read the key (the client refuses to run in a browser).",
     ),
     {
       kind: "code",
       label: ".env",
       lang: "text",
-      code: "ERIX_STORE_URL=<the store URL from your admin>\nERIX_STORE_API_KEY=erix_st_xxx",
+      code: "ERIX_STORE_URL=erix://acme:erix_st_xxx@<store host from your admin>",
+    },
+    p(
+      'TLS is always on. A key locked to one namespace may leave the namespace out (`erix://erix_st_xxx@<host>`); the client then uses the WebSocket. **Two values instead:** cURL and older clients take the https URL and the key separately. The cURL samples on these pages read them from `STORE_HTTP_URL` and `STORE_KEY`; in TypeScript, `createStore({ url: "https://<host>", apiKey, tenant: "acme" })` works as before.',
+    ),
+    {
+      kind: "code",
+      label: "Two values (cURL)",
+      lang: "text",
+      code: "STORE_HTTP_URL=https://<store host from your admin>\nSTORE_KEY=erix_st_xxx",
     },
     h2("first-call", "3. Make your first call"),
     p(
-      `For TypeScript, install the client (version ${STORE_MIN_VERSION} or later), save the sample as \`first-call.mts\` and run \`node first-call.mts\` (Node 23.6 or later) or \`npx tsx first-call.mts\`. For cURL, export the two variables in your shell first.`,
+      `For TypeScript, install the client (version ${STORE_MIN_VERSION} or later), save the sample as \`first-call.mts\` and run \`node first-call.mts\` (Node 23.6 or later) or \`npx tsx first-call.mts\`. For cURL, export the two values in your shell first.`,
     ),
     { kind: "code", label: "Install", lang: "text", code: `npm install ${STORE_PACKAGE}@^${STORE_MIN_VERSION}` },
     ex({
@@ -323,7 +324,7 @@ try {
   await store.kv.set("note", "x".repeat(2_000));
 ${CATCH}`,
       curl: `BIG=$(head -c 2000 /dev/zero | tr '\\0' x)
-curl -s -w '\\n' "$ERIX_STORE_URL/cmd" \\
+curl -s -w '\\n' "$STORE_HTTP_URL/cmd" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d "{\\"cmd\\":\\"SET\\",\\"args\\":[\\"note\\",\\"$BIG\\"]}"`,
@@ -347,8 +348,8 @@ for (let i = 0; i < 25; i++) {
 }
 console.log(counts);`,
       curl: `for i in $(seq 1 24); do
-  curl -s -o /dev/null -w '%{http_code}\\n' "$ERIX_STORE_URL/cmd" \\
-    -H "x-erix-key: $ERIX_STORE_API_KEY" \\
+  curl -s -o /dev/null -w '%{http_code}\\n' "$STORE_HTTP_URL/cmd" \\
+    -H "x-erix-key: $STORE_KEY" \\
     -H "x-tenant-id: acme" \\
     -H "content-type: application/json" \\
     -d '{"cmd":"GET","args":["greeting"]}'
@@ -697,13 +698,13 @@ while (job?.status !== "completed") {
 console.log(job.status, job.attempts);
 await worker.close();`,
       curl: `# Add a job.
-curl -s -o /dev/null "$ERIX_STORE_URL/queues/emails/jobs" \\
+curl -s -o /dev/null "$STORE_HTTP_URL/queues/emails/jobs" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d '{"data":{"to":"user@example.com"}}'
 
 # Claim it (waits up to 5 s for one), then complete the job you were given.
-CLAIM=$(curl -s "$ERIX_STORE_URL/queues/emails/claim" \\
+CLAIM=$(curl -s "$STORE_HTTP_URL/queues/emails/claim" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d '{"max":1,"waitMs":5000,"workerId":"worker-1"}')
@@ -747,11 +748,11 @@ console.log("receivers:", receivers);
 await off();
 await store.close();`,
       curl: `# Listen for 3 seconds in the background, then publish one message.
-curl -sN --max-time 3 "$ERIX_STORE_URL/pubsub/stream?channels=orders" \\
-  -H "x-erix-key: $ERIX_STORE_API_KEY" \\
+curl -sN --max-time 3 "$STORE_HTTP_URL/pubsub/stream?channels=orders" \\
+  -H "x-erix-key: $STORE_KEY" \\
   -H "x-tenant-id: acme" &
 sleep 1
-SENT=$(curl -s "$ERIX_STORE_URL/pubsub/publish" \\
+SENT=$(curl -s "$STORE_HTTP_URL/pubsub/publish" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d '{"channel":"orders","message":{"id":881,"status":"paid"}}')
@@ -788,15 +789,13 @@ const websocket: StorePage = {
 
 const store = createStore({
   url: process.env.ERIX_STORE_URL!,
-  apiKey: process.env.ERIX_STORE_API_KEY!,
-  tenant: "acme",
   transport: "ws",
 });
 
 console.log(await store.cmd("PING"));
 await store.close();`,
-      curl: `curl -si --http1.1 --max-time 2 "$ERIX_STORE_URL/" \\
-  -H "x-erix-key: $ERIX_STORE_API_KEY" \\
+      curl: `curl -si --http1.1 --max-time 2 "$STORE_HTTP_URL/" \\
+  -H "x-erix-key: $STORE_KEY" \\
   -H "x-tenant-id: acme" \\
   -H "Connection: Upgrade" \\
   -H "Upgrade: websocket" \\
@@ -861,8 +860,6 @@ const recipeWorker: StorePage = {
 
 const store = createStore({
   url: process.env.ERIX_STORE_URL!,
-  apiKey: process.env.ERIX_STORE_API_KEY!,
-  tenant: "acme",
 });
 const invoices = store.queue<{ orderId: number }>("invoices");
 
@@ -893,14 +890,14 @@ for (const id of ids) {
 await worker.close();
 await store.close();`,
       curl: `# Your app adds a job.
-curl -s -o /dev/null "$ERIX_STORE_URL/queues/invoices/jobs" \\
+curl -s -o /dev/null "$STORE_HTTP_URL/queues/invoices/jobs" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d '{"data":{"orderId":881}}'
 
 # One turn of the worker loop: wait up to 20 s for a job, do the work, report back.
 # For jobs that run longer than 30 s, POST /jobs/heartbeat {"ids":[...]} meanwhile.
-JOB=$(curl -s "$ERIX_STORE_URL/queues/invoices/claim" \\
+JOB=$(curl -s "$STORE_HTTP_URL/queues/invoices/claim" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d '{"max":1,"waitMs":20000,"workerId":"worker-1"}' | jq -c '.jobs[0]')
@@ -941,12 +938,12 @@ console.log("still cached:", local.has("settings:7"));
 
 await store.close();`,
       curl: `# Every server listens...
-curl -sN --max-time 3 "$ERIX_STORE_URL/pubsub/stream?channels=settings-changed" \\
-  -H "x-erix-key: $ERIX_STORE_API_KEY" \\
+curl -sN --max-time 3 "$STORE_HTTP_URL/pubsub/stream?channels=settings-changed" \\
+  -H "x-erix-key: $STORE_KEY" \\
   -H "x-tenant-id: acme" &
 sleep 1
 # ...and the one that saved the change publishes.
-curl -s -o /dev/null "$ERIX_STORE_URL/pubsub/publish" \\
+curl -s -o /dev/null "$STORE_HTTP_URL/pubsub/publish" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d '{"channel":"settings-changed","message":{"orgId":7}}'
@@ -982,7 +979,7 @@ await store.lock.with(
       curl: `TOKEN=$(openssl rand -hex 16)
 
 # Server A takes the lock with its own token.
-curl -s -w '\\n' "$ERIX_STORE_URL/cmd" \\
+curl -s -w '\\n' "$STORE_HTTP_URL/cmd" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d "{\\"cmd\\":\\"SET\\",\\"args\\":[\\"lock:nightly-report\\",\\"$TOKEN\\",{\\"nx\\":true,\\"px\\":30000}]}"
@@ -991,7 +988,7 @@ ${HEADERS}
 ${cmd("SET", "lock:nightly-report", "another-token", { nx: true, px: 30000 })}
 
 # Server A releases it, only if it still holds it.
-curl -s -w '\\n' "$ERIX_STORE_URL/cmd" \\
+curl -s -w '\\n' "$STORE_HTTP_URL/cmd" \\
 ${HEADERS}
   -H "content-type: application/json" \\
   -d "{\\"cmd\\":\\"DELIFEQ\\",\\"args\\":[\\"lock:nightly-report\\",\\"$TOKEN\\"]}"`,
