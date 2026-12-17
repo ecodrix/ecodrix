@@ -22,6 +22,8 @@ type Service = {
   where: string;
   includes: string[];
   receive: string[];
+  /** Deeper breakdown, shown under the block. */
+  groups?: { title: string; items: string[] }[];
 };
 
 // Only services we deliver today (founder, 17 Dec 2026). No prices here: every quote is scoped per client.
@@ -48,6 +50,67 @@ const services: Service[] = [
       "A short handover walkthrough",
       "Support after launch for fixes and small changes",
     ],
+    groups: [
+      {
+        title: "Types of websites",
+        items: [
+          "Business and company websites",
+          "Landing pages for ads and launches",
+          "Coaching, clinic and service websites",
+          "Portfolio and personal brand sites",
+          "Blogs and news sites",
+          "Websites in English, Telugu, Hindi and more",
+        ],
+      },
+      {
+        title: "Planning and content",
+        items: [
+          "A look at your current site and competitors",
+          "Page list and site map",
+          "Written content for every page",
+          "Photos, icons and graphics chosen or made",
+        ],
+      },
+      {
+        title: "Design",
+        items: [
+          "Custom design, no ready-made templates",
+          "Your logo, colours and fonts",
+          "Built for phones first, then desktop",
+          "Easy-to-read layout with clear buttons",
+        ],
+      },
+      {
+        title: "Features",
+        items: [
+          "Enquiry and contact forms",
+          "WhatsApp chat and click-to-call",
+          "Appointment and booking forms",
+          "Blog, gallery and testimonials",
+          "Google Maps and reviews",
+          "Leads sent to your email, WhatsApp or CRM",
+        ],
+      },
+      {
+        title: "Search, speed and security",
+        items: [
+          "Page titles, descriptions and sitemap",
+          "Google Search Console and Analytics",
+          "Google Business Profile setup",
+          "Fast loading and compressed images",
+          "SSL, backups and security checks",
+        ],
+      },
+      {
+        title: "After launch",
+        items: [
+          "Fixes and small changes",
+          "Content and image updates",
+          "Domain and hosting renewals tracked",
+          "New pages and features when you grow",
+        ],
+      },
+    ],
   },
   {
     id: "stores",
@@ -71,13 +134,78 @@ const services: Service[] = [
       "Payments straight into your Razorpay account",
       "Training for you and your staff",
     ],
+    groups: [
+      {
+        title: "Types of stores",
+        items: [
+          "Fashion, jewellery and lifestyle",
+          "Food, grocery and home products",
+          "Health, wellness and beauty",
+          "Courses, e-books and digital products",
+          "B2B and wholesale catalogues",
+        ],
+      },
+      {
+        title: "Catalogue",
+        items: [
+          "Categories, filters and search",
+          "Sizes, colours and other variants",
+          "Multiple photos and videos per product",
+          "Bulk upload from Excel",
+          "Stock shown live to buyers",
+        ],
+      },
+      {
+        title: "Checkout and payments",
+        items: [
+          "UPI, cards, netbanking and wallets",
+          "Cash on delivery if you want it",
+          "Coupons, combos and festival offers",
+          "Savings schemes and gift vouchers",
+          "GST invoices sent automatically",
+        ],
+      },
+      {
+        title: "Orders and delivery",
+        items: [
+          "Order dashboard with status tracking",
+          "Shipping charges by area or weight",
+          "Courier partner hand-off",
+          "Returns and refunds handling",
+          "Order updates on WhatsApp and email",
+        ],
+      },
+      {
+        title: "Customers and marketing",
+        items: [
+          "Customer accounts and order history",
+          "Wishlist and abandoned-cart reminders",
+          "Reviews and ratings",
+          "Product feeds for Google and Meta",
+        ],
+      },
+      {
+        title: "After launch",
+        items: [
+          "Sales and stock reports",
+          "Staff accounts with limited access",
+          "Fixes, updates and new features",
+          "Help adding products and offers",
+        ],
+      },
+    ],
   },
   {
     id: "crm",
     icon: "square-kanban",
-    title: "Custom CRM and business software",
-    text: "Software built around how your business works: leads, follow-ups, staff and reports in one place.",
-    points: ["Lead and customer records", "Follow-up reminders", "Staff roles and access", "Reports you can read"],
+    title: "Custom CRM, ERP and business software",
+    text: "Software built around how your business works: leads, sales, stock, billing, staff and reports in one place.",
+    points: [
+      "CRM for leads and customers",
+      "ERP for stock, billing and staff",
+      "Roles and access for your team",
+      "Reports you can read",
+    ],
     bestFor: "Teams tracking leads in notebooks, Excel or WhatsApp chats, where follow-ups get missed.",
     where: "Online, on phone and laptop, for your whole team",
     includes: [
@@ -93,6 +221,48 @@ const services: Service[] = [
       "Your existing data moved in from Excel or sheets",
       "Training for your team",
       "Ongoing support and improvements",
+    ],
+    groups: [
+      {
+        title: "CRM: leads and customers",
+        items: [
+          "Leads from website, WhatsApp, calls and walk-ins",
+          "Customer records with full history",
+          "Sales pipeline and stages",
+          "Follow-up reminders and tasks",
+          "Quotes and proposals",
+        ],
+      },
+      {
+        title: "ERP: run the business",
+        items: [
+          "Inventory and stock across branches",
+          "Purchase orders and suppliers",
+          "Billing, invoices and GST",
+          "Payments and dues tracking",
+          "Accounts and expense records",
+        ],
+      },
+      {
+        title: "People and operations",
+        items: [
+          "Staff roles and access",
+          "Attendance and leave",
+          "Payroll inputs",
+          "Tasks and approvals",
+          "Multi-branch setup",
+        ],
+      },
+      {
+        title: "Reports and connections",
+        items: [
+          "Dashboards for sales, stock and staff",
+          "Export to Excel and PDF",
+          "WhatsApp and email alerts",
+          "Payment gateway and Tally-friendly exports",
+          "Your old data moved in",
+        ],
+      },
     ],
   },
   {
@@ -122,6 +292,66 @@ const services: Service[] = [
       "A monthly report: reach, followers, top posts and enquiries",
       "Next month's plan with every report",
     ],
+    groups: [
+      {
+        title: "Planning and strategy",
+        items: [
+          "Review of your current profiles",
+          "Content pillars for your audience",
+          "Monthly content calendar for your approval",
+          "Festival, launch and offer dates planned ahead",
+          "Reel topics and short scripts",
+        ],
+      },
+      {
+        title: "Reels and video",
+        items: [
+          "Editing from your phone videos",
+          "Strong opening hook in the first seconds",
+          "Subtitles, music and branded cover",
+          "Clear call to action at the end",
+          "Cut for Reels, Shorts and Status",
+        ],
+      },
+      {
+        title: "Posters and carousels",
+        items: [
+          "Custom design for each post, no templates",
+          "Your logo, colours and fonts every time",
+          "Posters for announcements, dates and offers",
+          "Carousels for tips, guides and step-by-step posts",
+          "Sizes made for feed, story and Status",
+        ],
+      },
+      {
+        title: "Stories and captions",
+        items: [
+          "Regular stories: reminders, polls, reposts",
+          "Captions written in your voice",
+          "Researched hashtags",
+          "English, Telugu or mixed, as you prefer",
+        ],
+      },
+      {
+        title: "Posting and channels",
+        items: [
+          "Posted on fixed days every week",
+          "Instagram and Facebook together",
+          "WhatsApp Channel posts, Status files ready to share",
+          "YouTube Shorts",
+          "Profile bio, highlights and links set up",
+        ],
+      },
+      {
+        title: "Growth and reporting",
+        items: [
+          "Instagram comment-to-DM for enquiries",
+          "Targeted Meta ads when you are ready",
+          "Monthly report: reach, followers, top posts, enquiries",
+          "What worked, what didn't, and next month's plan",
+        ],
+      },
+    ],
   },
   {
     id: "automation",
@@ -144,6 +374,63 @@ const services: Service[] = [
       "One list of every enquiry, from every channel",
       "Message templates approved by Meta",
       "Support to change replies as your offers change",
+    ],
+    groups: [
+      {
+        title: "WhatsApp setup",
+        items: [
+          "WhatsApp Business API on your own number",
+          "Green-tick verification guidance",
+          "Business profile, catalogue and quick replies",
+          "Message templates approved by Meta",
+        ],
+      },
+      {
+        title: "Auto-replies",
+        items: [
+          "Instant welcome and menu replies",
+          "Prices, brochures and location on request",
+          "Replies in English, Telugu or Hindi",
+          "After-hours replies",
+          "Hand-over to a person when needed",
+        ],
+      },
+      {
+        title: "Instagram automation",
+        items: [
+          "Comment-to-DM on posts and reels",
+          "Keyword replies in DMs",
+          "Story reply and mention replies",
+          "Links to WhatsApp, forms or payment",
+        ],
+      },
+      {
+        title: "Leads and follow-ups",
+        items: [
+          "Every enquiry saved with name and number",
+          "Tags by interest, source and stage",
+          "Follow-up messages on a schedule",
+          "Appointment and payment reminders",
+        ],
+      },
+      {
+        title: "Broadcasts and campaigns",
+        items: [
+          "Offers and updates to opted-in customers",
+          "Lists by interest or purchase",
+          "Festival and launch campaigns",
+          "Delivery and read reports",
+        ],
+      },
+      {
+        title: "Safe and compliant",
+        items: [
+          "Official Meta APIs only",
+          "Opt-in and opt-out handled",
+          "Your number and data stay yours",
+          "Changes as your offers change",
+        ],
+      },
     ],
   },
 ];
@@ -374,6 +661,28 @@ export default function ServicesPage() {
                   </ul>
                 </div>
               </div>
+              {s.groups && (
+                <div className="border-t border-border-soft pt-8 lg:col-span-2">
+                  <h4 className="font-sans text-[15px]/5 font-[650] text-foreground">Everything included</h4>
+                  <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                    {s.groups.map((g) => (
+                      <section key={g.title} aria-label={g.title}>
+                        <h5 className="font-sans text-[13px]/[18px] font-semibold text-accent">{g.title}</h5>
+                        <ul className="mt-3 grid list-none gap-2">
+                          {g.items.map((it) => (
+                            <li
+                              key={it}
+                              className="relative pl-4 font-sans text-[14.5px]/[21px] text-muted-foreground before:absolute before:top-[9px] before:left-0 before:size-1.5 before:rounded-full before:bg-border-strong"
+                            >
+                              {it}
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              )}
             </article>
           ))}
         </div>

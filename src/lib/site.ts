@@ -262,10 +262,10 @@ export const COMPANY_NAV = [
   {
     name: "Services",
     href: "/services",
-    summary: "Websites, custom CRM and social media.",
+    summary: "Websites, custom CRM and ERP, social media.",
     card: {
       headline: "We build it, set it up and run it for you.",
-      text: "Websites, online stores, custom CRM, social media management and automation.",
+      text: "Websites, online stores, custom CRM and ERP, social media management and automation.",
       cta: "See our services",
     },
   },
