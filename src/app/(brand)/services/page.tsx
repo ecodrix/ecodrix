@@ -21,7 +21,6 @@ type Service = {
   bestFor: string;
   includes: string[];
   receive: string[];
-  timeline: string;
 };
 
 // Only services we deliver today (founder, 17 Dec 2026). No prices here: every quote is scoped per client.
@@ -47,7 +46,6 @@ const services: Service[] = [
       "A short handover walkthrough",
       "Support after launch for fixes and small changes",
     ],
-    timeline: "Usually 2–4 weeks",
   },
   {
     id: "stores",
@@ -70,7 +68,6 @@ const services: Service[] = [
       "Payments straight into your Razorpay account",
       "Training for you and your staff",
     ],
-    timeline: "Usually 4–8 weeks",
   },
   {
     id: "crm",
@@ -93,7 +90,6 @@ const services: Service[] = [
       "Training for your team",
       "Ongoing support and improvements",
     ],
-    timeline: "Scoped per project, usually 6–12 weeks",
   },
   {
     id: "social",
@@ -121,7 +117,6 @@ const services: Service[] = [
       "A monthly report: reach, followers, top posts and enquiries",
       "Next month's plan with every report",
     ],
-    timeline: "Monthly plans, posting starts within a week",
   },
   {
     id: "automation",
@@ -144,7 +139,6 @@ const services: Service[] = [
       "Message templates approved by Meta",
       "Support to change replies as your offers change",
     ],
-    timeline: "Usually set up in 3–7 days",
   },
 ];
 
@@ -183,17 +177,14 @@ const steps = [
   {
     title: "Talk",
     text: "Tell us what your business needs. We ask questions, look at what you have today and suggest what fits.",
-    time: "A 20–30 minute call",
   },
   {
     title: "Plan",
-    text: "You get a written proposal: scope, timeline and price. Work starts only after you agree to it.",
-    time: "Within 2–3 days",
+    text: "You get a written proposal with the scope, timeline and price for your project. Work starts only after you agree to it.",
   },
   {
     title: "Build and run",
     text: "We deliver in stages you can check, then support it. Monthly services come with a monthly report.",
-    time: "As agreed in the proposal",
   },
 ];
 
@@ -333,7 +324,7 @@ export default function ServicesPage() {
         id="details"
         tone="subtle"
         title="Each service in detail"
-        lead="What it is for, what we do, what you get at the end and how long it usually takes."
+        lead="Who it is for, what we do and what you get at the end. Timelines are set per project in your proposal."
       >
         <div className="grid gap-5">
           {services.map((s) => (
@@ -355,13 +346,6 @@ export default function ServicesPage() {
                   <div>
                     <dt className="font-sans text-[13px]/[18px] font-semibold text-subtle">Best for</dt>
                     <dd className="mt-1 font-sans text-[15px]/[1.6] text-foreground">{s.bestFor}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-sans text-[13px]/[18px] font-semibold text-subtle">Timeline</dt>
-                    <dd className="mt-1 inline-flex items-center gap-1.5 font-sans text-[15px]/[1.6] font-medium text-foreground">
-                      <Icon name="clock" size={14} variant="line" className="text-accent" />
-                      {s.timeline}
-                    </dd>
                   </div>
                 </dl>
               </div>
