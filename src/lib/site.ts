@@ -260,6 +260,16 @@ export const COMPARE_NAV = [
 
 export const COMPANY_NAV = [
   {
+    name: "Services",
+    href: "/services",
+    summary: "Websites, custom CRM and ERP, social media.",
+    card: {
+      headline: "We build it, set it up and run it for you.",
+      text: "Websites, online stores, custom CRM and ERP, social media, automation and AI voice agents.",
+      cta: "See our services",
+    },
+  },
+  {
     name: "About ECODrIx",
     href: "/about",
     summary: "The Indian company behind ERIX.",
