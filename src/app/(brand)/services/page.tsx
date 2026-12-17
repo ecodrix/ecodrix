@@ -8,31 +8,95 @@ import { CONTACT_EMAIL, EMAIL_CTA } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Services by ECODrIx: websites, custom CRM, social media",
   description:
-    "ECODrIx builds websites, online stores and custom CRM software, and runs social media for Indian businesses. Planned work, fixed timelines, one team.",
+    "ECODrIx builds websites, online stores and custom CRM software, runs social media and sets up WhatsApp and Instagram automation for Indian businesses.",
   path: "/services",
 });
 
+type Service = {
+  id: string;
+  icon: GlyphName;
+  title: string;
+  text: string;
+  points: string[];
+  bestFor: string;
+  includes: string[];
+  receive: string[];
+  timeline: string;
+};
+
 // Only services we deliver today (founder, 17 Dec 2026). No prices here: every quote is scoped per client.
-const services: { icon: GlyphName; title: string; text: string; points: string[] }[] = [
+const services: Service[] = [
   {
+    id: "websites",
     icon: "globe",
     title: "Website development",
     text: "Business websites that load fast, read well on a phone and bring in enquiries.",
     points: ["Design and build", "SEO basics and Google setup", "WhatsApp and enquiry forms", "Hosting and upkeep"],
+    bestFor: "Businesses with no website, or one that is slow, outdated or brings no enquiries.",
+    includes: [
+      "Page plan and written content, done with you",
+      "Custom design in your brand colours, built for phones first",
+      "Enquiry forms, WhatsApp button and click-to-call",
+      "Google Search Console, sitemap and page titles set up",
+      "Speed and security checks before launch",
+      "Domain, hosting and SSL set up in your name",
+    ],
+    receive: [
+      "A live website on your own domain",
+      "Admin access to update text, images and blog posts",
+      "A short handover walkthrough",
+      "Support after launch for fixes and small changes",
+    ],
+    timeline: "Usually 2–4 weeks",
   },
   {
+    id: "stores",
     icon: "shopping-bag",
     title: "Online stores",
     text: "E-commerce stores with catalogue, cart, UPI and card payments, and order tracking.",
     points: ["Product catalogue", "Razorpay payments", "Order and stock tracking", "Offers and schemes"],
+    bestFor: "Shops and brands that want to sell online from their own store, not only on marketplaces.",
+    includes: [
+      "Product catalogue with categories, variants and images",
+      "Cart and checkout with UPI, cards and netbanking through Razorpay",
+      "Order, stock and customer management",
+      "Coupons, offers and savings schemes",
+      "Order updates to customers on WhatsApp or email",
+      "GST-ready invoices",
+    ],
+    receive: [
+      "A live store on your own domain",
+      "An admin panel for products, orders and customers",
+      "Payments straight into your Razorpay account",
+      "Training for you and your staff",
+    ],
+    timeline: "Usually 4–8 weeks",
   },
   {
+    id: "crm",
     icon: "square-kanban",
     title: "Custom CRM and business software",
     text: "Software built around how your business works: leads, follow-ups, staff and reports in one place.",
     points: ["Lead and customer records", "Follow-up reminders", "Staff roles and access", "Reports you can read"],
+    bestFor: "Teams tracking leads in notebooks, Excel or WhatsApp chats, where follow-ups get missed.",
+    includes: [
+      "We study how your team works today, step by step",
+      "Lead and customer records with full history",
+      "Pipelines and stages that match how you sell",
+      "Follow-up reminders and task lists for staff",
+      "Roles, so each person sees only what they need",
+      "Reports on leads, sales and staff work",
+    ],
+    receive: [
+      "Software your team logs in to from phone or laptop",
+      "Your existing data moved in from Excel or sheets",
+      "Training for your team",
+      "Ongoing support and improvements",
+    ],
+    timeline: "Scoped per project, usually 6–12 weeks",
   },
   {
+    id: "social",
     icon: "megaphone",
     title: "Social media management",
     text: "We plan, design, edit and post for you every week, and report what worked every month.",
@@ -42,12 +106,45 @@ const services: { icon: GlyphName; title: string; text: string; points: string[]
       "Instagram, Facebook, WhatsApp, YouTube",
       "Monthly report",
     ],
+    bestFor: "Owners who know they should post regularly but have no time or team to do it.",
+    includes: [
+      "A monthly content calendar: topic, format and day for every post",
+      "Reel topics and short scripts before you record",
+      "Reel editing from your phone videos: subtitles, music, hook and call to action",
+      "Custom posters and carousels for each post, in your brand",
+      "Captions and hashtags, posted on fixed days every week",
+      "Instagram, Facebook, WhatsApp Channel and Status, YouTube Shorts",
+    ],
+    receive: [
+      "Regular posts without chasing anyone",
+      "Your approval before anything goes live",
+      "A monthly report: reach, followers, top posts and enquiries",
+      "Next month's plan with every report",
+    ],
+    timeline: "Monthly plans, posting starts within a week",
   },
   {
+    id: "automation",
     icon: "workflow",
     title: "WhatsApp and Instagram automation",
     text: "Instant replies, comment-to-DM and follow-ups, so no enquiry waits for a person to be free.",
     points: ["Auto-replies on WhatsApp", "Instagram comment-to-DM", "Lead capture", "Follow-up messages"],
+    bestFor: "Businesses getting enquiries on WhatsApp and Instagram faster than they can reply.",
+    includes: [
+      "Official WhatsApp Business API setup on your number",
+      "Instant replies with prices, details or brochures",
+      "Instagram comment-to-DM: a keyword comment gets an instant DM",
+      "Every enquiry saved as a lead, with name and number",
+      "Follow-up messages and reminders on a schedule",
+      "Hand-over to a person when the customer needs one",
+    ],
+    receive: [
+      "Replies that go out day and night",
+      "One list of every enquiry, from every channel",
+      "Message templates approved by Meta",
+      "Support to change replies as your offers change",
+    ],
+    timeline: "Usually set up in 3–7 days",
   },
 ];
 
@@ -59,18 +156,44 @@ const clients: { icon: GlyphName; label: string }[] = [
   { icon: "briefcase", label: "Local and service businesses" },
 ];
 
+const reasons: { icon: GlyphName; title: string; text: string }[] = [
+  {
+    icon: "users",
+    title: "One team, start to finish",
+    text: "The people who plan your project are the ones who build and support it. No hand-offs to strangers.",
+  },
+  {
+    icon: "blocks",
+    title: "We build our own software",
+    text: "We make ERIX, our own CRM and automation platform. Your website, store and social media connect to it when you need more.",
+  },
+  {
+    icon: "file-text",
+    title: "Everything in writing",
+    text: "Scope, timeline and price are written down before we start, so there are no surprises midway.",
+  },
+  {
+    icon: "key",
+    title: "You own everything",
+    text: "Your domain, accounts, code and content stay in your name. We work through access you give us, never your passwords.",
+  },
+];
+
 const steps = [
   {
     title: "Talk",
     text: "Tell us what your business needs. We ask questions, look at what you have today and suggest what fits.",
+    time: "A 20–30 minute call",
   },
   {
     title: "Plan",
     text: "You get a written proposal: scope, timeline and price. Work starts only after you agree to it.",
+    time: "Within 2–3 days",
   },
   {
     title: "Build and run",
     text: "We deliver in stages you can check, then support it. Monthly services come with a monthly report.",
+    time: "As agreed in the proposal",
   },
 ];
 
@@ -90,6 +213,18 @@ const faq = [
   {
     q: "Who owns the website and content?",
     a: "You do. Your domain, your accounts and your content stay in your name. We work through access you give us, never your passwords.",
+  },
+  {
+    q: "Do I need to record videos for social media?",
+    a: "For reels, a few short clips from your phone each month are enough. We send you the topics and edit everything.",
+  },
+  {
+    q: "What happens after my website or store goes live?",
+    a: "We stay on for fixes and small changes, and you can update text and images yourself from the admin panel.",
+  },
+  {
+    q: "Is WhatsApp automation allowed by WhatsApp?",
+    a: "Yes. We use the official WhatsApp Business API and Meta-approved message templates, so your number stays safe.",
   },
 ];
 
@@ -112,6 +247,9 @@ export default function ServicesPage() {
               <Link href={EMAIL_CTA.href} className={buttonVariants({ size: "lg" })}>
                 <Icon name="mail" size={16} variant="line" /> Get a proposal
               </Link>
+              <Link href="#offer" className={buttonVariants({ variant: "ghost", size: "lg" })}>
+                See services
+              </Link>
             </div>
           </div>
           <figure className="self-end rounded-[16px] bg-surface p-7 shadow-[var(--shadow-card)] md:p-9">
@@ -131,7 +269,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── What we offer ── */}
+      {/* ── What we offer: the overview ── */}
       <MkSection
         id="offer"
         title="What we offer"
@@ -139,7 +277,7 @@ export default function ServicesPage() {
       >
         <ul className="grid list-none gap-4 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <li key={s.title} className="flex flex-col rounded-xl bg-surface px-6 py-[26px] shadow-card">
+            <li key={s.id} className="flex flex-col rounded-xl bg-surface px-6 py-[26px] shadow-card">
               <span className="mb-[18px] grid size-11 place-items-center rounded-lg bg-accent-muted text-accent">
                 <Icon name={s.icon} size={20} variant="duo" />
               </span>
@@ -153,6 +291,18 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+              <Link
+                href={`#${s.id}`}
+                className="group mt-auto inline-flex items-center gap-1.5 pt-6 font-sans text-[15px]/5 font-[650] text-accent hover:underline hover:underline-offset-3"
+              >
+                See details
+                <Icon
+                  name="arrow-down"
+                  size={14}
+                  variant="line"
+                  className="transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none"
+                />
+              </Link>
             </li>
           ))}
           <li className="flex flex-col justify-between rounded-xl bg-accent-muted px-6 py-[26px]">
@@ -176,6 +326,95 @@ export default function ServicesPage() {
             </Link>
           </li>
         </ul>
+      </MkSection>
+
+      {/* ── Each service in detail ── */}
+      <MkSection
+        id="details"
+        tone="subtle"
+        title="Each service in detail"
+        lead="What it is for, what we do, what you get at the end and how long it usually takes."
+      >
+        <div className="grid gap-5">
+          {services.map((s) => (
+            <article
+              key={s.id}
+              id={s.id}
+              aria-labelledby={`${s.id}-title`}
+              className="scroll-mt-24 grid gap-8 rounded-[16px] bg-surface p-7 shadow-card md:p-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12"
+            >
+              <div>
+                <span className="mb-[18px] grid size-11 place-items-center rounded-lg bg-accent-muted text-accent">
+                  <Icon name={s.icon} size={20} variant="duo" />
+                </span>
+                <h3 id={`${s.id}-title`} className="font-display text-mk-h3 text-foreground text-balance">
+                  {s.title}
+                </h3>
+                <p className="mt-3 font-sans text-[15.5px]/[1.65] text-muted-foreground">{s.text}</p>
+                <dl className="mt-6 grid gap-4 border-t border-border-soft pt-6">
+                  <div>
+                    <dt className="font-sans text-[13px]/[18px] font-semibold text-subtle">Best for</dt>
+                    <dd className="mt-1 font-sans text-[15px]/[1.6] text-foreground">{s.bestFor}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-sans text-[13px]/[18px] font-semibold text-subtle">Timeline</dt>
+                    <dd className="mt-1 inline-flex items-center gap-1.5 font-sans text-[15px]/[1.6] font-medium text-foreground">
+                      <Icon name="clock" size={14} variant="line" className="text-accent" />
+                      {s.timeline}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="grid gap-8 sm:grid-cols-2">
+                <div>
+                  <h4 className="font-sans text-[15px]/5 font-[650] text-foreground">What we do</h4>
+                  <ul className="mt-4 grid list-none gap-3">
+                    {s.includes.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5 font-sans text-[14.5px]/[21px]">
+                        <Icon
+                          name="check"
+                          size={15}
+                          strokeWidth={2.2}
+                          variant="line"
+                          className="mt-[3px] shrink-0 text-accent"
+                        />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="sm:border-l sm:border-border-soft sm:pl-8">
+                  <h4 className="font-sans text-[15px]/5 font-[650] text-foreground">What you get</h4>
+                  <ul className="mt-4 grid list-none gap-3">
+                    {s.receive.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5 font-sans text-[14.5px]/[21px]">
+                        <Icon name="circle-check" size={15} variant="line" className="mt-[3px] shrink-0 text-accent" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </MkSection>
+
+      {/* ── Why ECODrIx ── */}
+      <MkSection id="why" title="Why work with ECODrIx">
+        <ol className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+          {reasons.map((r) => (
+            <li key={r.title} className="grid grid-cols-[44px_1fr] gap-4">
+              <span className="grid size-11 place-items-center rounded-lg bg-accent-muted text-accent">
+                <Icon name={r.icon} size={20} variant="duo" />
+              </span>
+              <div>
+                <h3 className="font-sans text-[19px] font-semibold tracking-normal">{r.title}</h3>
+                <p className="mt-2 text-[16px] text-muted-foreground">{r.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </MkSection>
 
       {/* ── How we work ── */}
