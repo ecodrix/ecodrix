@@ -265,7 +265,7 @@ export const COMPANY_NAV = [
     summary: "Websites, custom CRM and ERP, social media.",
     card: {
       headline: "We build it, set it up and run it for you.",
-      text: "Websites, online stores, custom CRM and ERP, social media management and automation.",
+      text: "Websites, online stores, custom CRM and ERP, social media, automation and AI voice agents.",
       cta: "See our services",
     },
   },

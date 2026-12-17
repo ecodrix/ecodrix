@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, EMAIL_CTA } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Services by ECODrIx: websites, custom CRM, social media",
   description:
-    "ECODrIx builds websites, online stores and custom CRM software, runs social media and sets up WhatsApp and Instagram automation for Indian businesses.",
+    "ECODrIx builds websites, online stores, custom CRM and ERP software and AI voice agents, runs social media and sets up WhatsApp and Instagram automation.",
   path: "/services",
 });
 
@@ -433,6 +433,90 @@ const services: Service[] = [
       },
     ],
   },
+  {
+    id: "voice",
+    icon: "phone-call",
+    title: "AI voice agents",
+    text: "AI agents that answer and make phone calls in Telugu, Hindi and English, so no call goes unanswered.",
+    points: [
+      "Answers calls day and night",
+      "Speaks Indian languages",
+      "Books appointments",
+      "Call summaries and records",
+    ],
+    bestFor: "Businesses missing calls after hours, or spending staff time answering the same questions all day.",
+    where: "Phone calls on a business number, with every call logged in your CRM",
+    includes: [
+      "We list the calls you get and how each should be handled",
+      "Scripts and answers written for your business",
+      "A natural voice in the language your callers speak",
+      "Incoming calls answered, outgoing calls made on schedule",
+      "Details collected, appointments booked, reminders sent",
+      "Hand-over to a person when the caller needs one",
+    ],
+    receive: [
+      "A voice agent answering on your business number",
+      "A recording and transcript of every call",
+      "A short summary after each call",
+      "Callers saved as leads with their details",
+    ],
+    groups: [
+      {
+        title: "Incoming calls",
+        items: [
+          "Answers every call, day and night",
+          "Answers questions on prices, timings and location",
+          "Takes enquiries and orders",
+          "Handles many calls at the same time",
+        ],
+      },
+      {
+        title: "Outgoing calls",
+        items: [
+          "Follow-up calls to new leads",
+          "Appointment and payment reminders",
+          "Feedback and review calls",
+          "Calls to missed and old enquiries",
+        ],
+      },
+      {
+        title: "Languages and voice",
+        items: [
+          "Telugu, Hindi, English and more Indian languages",
+          "Understands mixed speech like Tenglish and Hinglish",
+          "Natural voice, chosen for your brand",
+          "Your business name and greeting",
+        ],
+      },
+      {
+        title: "Bookings and actions",
+        items: [
+          "Books, moves and cancels appointments",
+          "Collects name, number and requirement",
+          "Sends WhatsApp details after the call",
+          "Updates the lead in your CRM",
+        ],
+      },
+      {
+        title: "Hand-over and control",
+        items: [
+          "Transfers to a person when needed",
+          "Business hours and holiday rules",
+          "Topics it must not answer",
+          "Scripts updated as your business changes",
+        ],
+      },
+      {
+        title: "Records and reports",
+        items: [
+          "Recording and transcript of every call",
+          "Call summary and outcome",
+          "Missed, answered and transferred counts",
+          "Calls that turned into leads or bookings",
+        ],
+      },
+    ],
+  },
 ];
 
 const clients: { icon: GlyphName; label: string }[] = [
@@ -574,7 +658,7 @@ export default function ServicesPage() {
               </Link>
             </li>
           ))}
-          <li className="flex flex-col justify-between rounded-xl bg-accent-muted px-6 py-[26px]">
+          <li className="flex flex-col justify-between gap-4 rounded-xl bg-accent-muted px-6 py-[26px] md:col-span-2 md:flex-row md:items-center lg:col-span-3">
             <div>
               <h3 className="font-sans text-lg/6 font-[650] tracking-[-0.01em]">Not sure what you need?</h3>
               <p className="mt-2 font-sans text-[15px]/[1.6] text-muted-foreground">
@@ -583,7 +667,7 @@ export default function ServicesPage() {
             </div>
             <Link
               href={EMAIL_CTA.href}
-              className="group mt-6 inline-flex items-center gap-1.5 font-sans text-[15px]/5 font-[650] text-accent hover:underline hover:underline-offset-3"
+              className="group inline-flex shrink-0 items-center gap-1.5 font-sans text-[15px]/5 font-[650] text-accent hover:underline hover:underline-offset-3"
             >
               Ask us
               <Icon
