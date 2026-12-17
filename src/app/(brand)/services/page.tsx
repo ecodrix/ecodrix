@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { type GlyphName, Icon } from "@/components/icons";
-import { CtaBand, Faq, MkSection, Steps } from "@/components/marketing/kit";
+import { CtaBand, Faq, MkSection } from "@/components/marketing/kit";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo/seo";
 import { CONTACT_EMAIL, EMAIL_CTA } from "@/lib/site";
@@ -19,6 +19,7 @@ type Service = {
   text: string;
   points: string[];
   bestFor: string;
+  where: string;
   includes: string[];
   receive: string[];
 };
@@ -32,6 +33,7 @@ const services: Service[] = [
     text: "Business websites that load fast, read well on a phone and bring in enquiries.",
     points: ["Design and build", "SEO basics and Google setup", "WhatsApp and enquiry forms", "Hosting and upkeep"],
     bestFor: "Businesses with no website, or one that is slow, outdated or brings no enquiries.",
+    where: "Your own domain, on phones and computers",
     includes: [
       "Page plan and written content, done with you",
       "Custom design in your brand colours, built for phones first",
@@ -54,6 +56,7 @@ const services: Service[] = [
     text: "E-commerce stores with catalogue, cart, UPI and card payments, and order tracking.",
     points: ["Product catalogue", "Razorpay payments", "Order and stock tracking", "Offers and schemes"],
     bestFor: "Shops and brands that want to sell online from their own store, not only on marketplaces.",
+    where: "Your own domain, with payments into your own Razorpay account",
     includes: [
       "Product catalogue with categories, variants and images",
       "Cart and checkout with UPI, cards and netbanking through Razorpay",
@@ -76,6 +79,7 @@ const services: Service[] = [
     text: "Software built around how your business works: leads, follow-ups, staff and reports in one place.",
     points: ["Lead and customer records", "Follow-up reminders", "Staff roles and access", "Reports you can read"],
     bestFor: "Teams tracking leads in notebooks, Excel or WhatsApp chats, where follow-ups get missed.",
+    where: "Online, on phone and laptop, for your whole team",
     includes: [
       "We study how your team works today, step by step",
       "Lead and customer records with full history",
@@ -103,6 +107,7 @@ const services: Service[] = [
       "Monthly report",
     ],
     bestFor: "Owners who know they should post regularly but have no time or team to do it.",
+    where: "Instagram, Facebook, WhatsApp Channel and Status, YouTube Shorts",
     includes: [
       "A monthly content calendar: topic, format and day for every post",
       "Reel topics and short scripts before you record",
@@ -125,6 +130,7 @@ const services: Service[] = [
     text: "Instant replies, comment-to-DM and follow-ups, so no enquiry waits for a person to be free.",
     points: ["Auto-replies on WhatsApp", "Instagram comment-to-DM", "Lead capture", "Follow-up messages"],
     bestFor: "Businesses getting enquiries on WhatsApp and Instagram faster than they can reply.",
+    where: "WhatsApp and Instagram, on your own business number and account",
     includes: [
       "Official WhatsApp Business API setup on your number",
       "Instant replies with prices, details or brochures",
@@ -164,27 +170,12 @@ const reasons: { icon: GlyphName; title: string; text: string }[] = [
   {
     icon: "file-text",
     title: "Everything in writing",
-    text: "Scope, timeline and price are written down before we start, so there are no surprises midway.",
+    text: "Scope and price are written down before we start, so there are no surprises midway.",
   },
   {
     icon: "key",
     title: "You own everything",
     text: "Your domain, accounts, code and content stay in your name. We work through access you give us, never your passwords.",
-  },
-];
-
-const steps = [
-  {
-    title: "Talk",
-    text: "Tell us what your business needs. We ask questions, look at what you have today and suggest what fits.",
-  },
-  {
-    title: "Plan",
-    text: "You get a written proposal with the scope, timeline and price for your project. Work starts only after you agree to it.",
-  },
-  {
-    title: "Build and run",
-    text: "We deliver in stages you can check, then support it. Monthly services come with a monthly report.",
   },
 ];
 
@@ -324,7 +315,7 @@ export default function ServicesPage() {
         id="details"
         tone="subtle"
         title="Each service in detail"
-        lead="Who it is for, what we do and what you get at the end. Timelines are set per project in your proposal."
+        lead="Who it is for, where it works, what we do and what you get."
       >
         <div className="grid gap-5">
           {services.map((s) => (
@@ -346,6 +337,10 @@ export default function ServicesPage() {
                   <div>
                     <dt className="font-sans text-[13px]/[18px] font-semibold text-subtle">Best for</dt>
                     <dd className="mt-1 font-sans text-[15px]/[1.6] text-foreground">{s.bestFor}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-sans text-[13px]/[18px] font-semibold text-subtle">Where</dt>
+                    <dd className="mt-1 font-sans text-[15px]/[1.6] text-foreground">{s.where}</dd>
                   </div>
                 </dl>
               </div>
@@ -399,11 +394,6 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
-      </MkSection>
-
-      {/* ── How we work ── */}
-      <MkSection id="how" tone="subtle" title="How we work">
-        <Steps items={steps} />
       </MkSection>
 
       {/* ── Questions ── */}
