@@ -1,7 +1,7 @@
 /**
  * The docs shell's navigation and search index (doc.ecodrix.com), built from
- * the section data: Help collections, the API sections and the changelog.
- * Plain serialisable data, so the client shell never imports the content.
+ * the section data: Help collections, the API sections, the erix-store docs and
+ * the changelog. Plain serialisable data, so the client shell never imports the content.
  */
 
 import type { SearchEntry } from "@/components/docs/DocsSearch";
@@ -9,6 +9,7 @@ import type { IconName } from "@/components/icons";
 import { articleHref, articlesIn, byKey, HELP_COLLECTIONS, HELP_SEARCH, helpHref, START_HERE } from "@/lib/help";
 import { RELEASES, versionAnchor } from "@/lib/resources/changelog";
 import { DOC_SEARCH, DOC_SECTIONS } from "./docs";
+import { STORE_PAGES, STORE_SEARCH } from "./store";
 
 export interface NavItem {
   label: string;
@@ -28,6 +29,7 @@ export interface NavGroup {
 export interface DocsNav {
   help: NavGroup[];
   api: NavGroup[];
+  store: NavGroup[];
 }
 
 const collectionItem = (slug: string): NavItem => {
@@ -56,6 +58,13 @@ const API_ICON: Record<string, IconName> = {
   Messaging: "message-circle",
   Platform: "layout-grid",
   "Connect ERIX (MCP)": "plug",
+};
+
+const STORE_ICON: Record<string, IconName> = {
+  Start: "rocket",
+  Data: "database",
+  Services: "zap",
+  Recipes: "book-open",
 };
 
 export function buildDocsNav(): DocsNav {
@@ -87,6 +96,23 @@ export function buildDocsNav(): DocsNav {
       },
       ...apiGroups,
     ],
+    store: [
+      {
+        label: "erix-store",
+        items: [
+          { label: "Overview", href: "/store", icon: "server" },
+          { label: "Back to Help", href: helpHref("/"), icon: "book-open" },
+        ],
+      },
+      ...[...new Set(STORE_PAGES.map((p) => p.group))].map((group) => ({
+        label: group,
+        items: STORE_PAGES.filter((p) => p.group === group).map((p) => ({
+          label: p.title,
+          href: `/store/${p.id}`,
+          icon: STORE_ICON[group],
+        })),
+      })),
+    ],
   };
 }
 
@@ -94,6 +120,7 @@ export function buildDocsNav(): DocsNav {
 export const ALL_SEARCH: SearchEntry[] = [
   ...HELP_SEARCH,
   ...DOC_SEARCH,
+  ...STORE_SEARCH,
   ...RELEASES.map((r) => ({
     href: `/changelog#${versionAnchor(r.version)}`,
     title: r.version,

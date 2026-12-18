@@ -80,6 +80,7 @@ export function DocsSidebar({
   onNavigate: () => void;
 }) {
   const api = path === "/api" || path.startsWith("/api/");
+  const store = path === "/store" || path.startsWith("/store/");
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Link
@@ -121,6 +122,15 @@ export function DocsSidebar({
         >
           <Icon name="code" size={16} variant="line" className="mx-1 shrink-0" />
           API reference
+        </Link>
+        <Link
+          href="/store"
+          onClick={onNavigate}
+          aria-current={path === "/store" ? "page" : undefined}
+          className={cn(row, store ? rowOn : rowOff)}
+        >
+          <Icon name="server" size={16} variant="line" className="mx-1 shrink-0" />
+          erix-store
         </Link>
         <a href={`mailto:${SUPPORT_EMAIL}`} className={cn(row, rowOff)}>
           <Icon name="mail" size={16} variant="line" className="mx-1 shrink-0" />

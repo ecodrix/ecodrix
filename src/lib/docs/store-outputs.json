@@ -1,0 +1,122 @@
+{
+  "first-call": {
+    "ts": "hello",
+    "curl": "\"OK\"\n\"hello\""
+  },
+  "auth-namespaces": {
+    "ts": "pro\nnull",
+    "curl": "\"OK\"\n\"pro\"\nnull"
+  },
+  "auth-locked": {
+    "ts": "true\n403 FORBIDDEN This key is locked to another x-tenant-id",
+    "curl": "\"OK\"\n{\"code\":\"FORBIDDEN\",\"message\":\"This key is locked to another x-tenant-id\",\"status\":403,\"reason\":\"NAMESPACE_LOCKED\",\"error\":\"This key is locked to another x-tenant-id\"}"
+  },
+  "errors-revoked": {
+    "ts": "401 UNAUTHORIZED Unauthorized: API key revoked",
+    "curl": "{\"code\":\"UNAUTHORIZED\",\"message\":\"Unauthorized: API key revoked\",\"status\":401,\"reason\":\"KEY_REVOKED\",\"error\":\"Unauthorized: API key revoked\"}"
+  },
+  "errors-suspended": {
+    "ts": "403 FORBIDDEN Tenant is suspended",
+    "curl": "{\"code\":\"FORBIDDEN\",\"message\":\"Tenant is suspended\",\"status\":403,\"error\":\"Tenant is suspended\"}"
+  },
+  "errors-too-large": {
+    "ts": "413 TOO_LARGE Value is larger than this tenant's 1 KB limit",
+    "curl": "{\"code\":\"TOO_LARGE\",\"message\":\"Value is larger than this tenant's 1 KB limit\",\"status\":413,\"error\":\"Value is larger than this tenant's 1 KB limit\"}"
+  },
+  "errors-rate": {
+    "ts": "{ ok: 20, QUOTA_EXCEEDED: 5 }",
+    "curl": "     20 200\n      4 429\n{\"code\":\"QUOTA_EXCEEDED\",\"message\":\"Rate limit: 20 requests per minute\",\"status\":429,\"error\":\"Rate limit: 20 requests per minute\"}"
+  },
+  "errors-keys": {
+    "ts": "429 QUOTA_EXCEEDED Key limit reached for this tenant\ntrue",
+    "curl": "\"OK\"\n\"OK\"\n{\"code\":\"QUOTA_EXCEEDED\",\"message\":\"Key limit reached for this tenant\",\"status\":429,\"error\":\"Key limit reached for this tenant\"}\n\"OK\""
+  },
+  "kv-basics": {
+    "ts": "{ name: 'Asha', plan: 'pro' }\n1\nnull",
+    "curl": "\"OK\"\n\"{\\\"name\\\":\\\"Asha\\\",\\\"plan\\\":\\\"pro\\\"}\"\n1\nnull"
+  },
+  "kv-ttl": {
+    "ts": "299991\n-2",
+    "curl": "\"OK\"\n299993\n-2"
+  },
+  "kv-nx": {
+    "ts": "true\nfalse",
+    "curl": "\"OK\"\nnull"
+  },
+  "kv-counter": {
+    "ts": "1\n6",
+    "curl": "1\n6"
+  },
+  "kv-many": {
+    "ts": "[ 1, 2, null ]",
+    "curl": "\"OK\"\n[\"1\",\"2\",null]"
+  },
+  "kv-scan": {
+    "ts": "{ cursor: '0', keys: [ 'user:1', 'user:2' ] }",
+    "curl": "\"OK\"\n{\"cursor\":\"0\",\"keys\":[\"user:1\",\"user:2\"]}"
+  },
+  "hash-basics": {
+    "ts": "2\nAsha\n15\n{ name: 'Asha', score: 15 }",
+    "curl": "2\n\"Asha\"\n15\n{\"name\":\"Asha\",\"score\":\"15\"}"
+  },
+  "list-basics": {
+    "ts": "3\nsigned-up\n[ 'paid', 'shipped' ]\n2",
+    "curl": "3\n\"signed-up\"\n[\"paid\",\"shipped\"]\n2"
+  },
+  "set-basics": {
+    "ts": "2\ntrue\n1\n[ 'vip' ]\n[ 'vip' ]",
+    "curl": "2\n1\n1\n[\"vip\"]\n2\n[\"vip\"]"
+  },
+  "zset-basics": {
+    "ts": "[ 'team-b', 'team-a', 'team-c' ]\n[ 'team-a', 'team-c' ]\n120",
+    "curl": "3\n[\"team-b\",\"team-a\",\"team-c\"]\n[\"team-a\",\"team-c\"]\n120"
+  },
+  "batch-basics": {
+    "ts": "[ true, 1, 1, 1 ]",
+    "curl": "[{\"ok\":true,\"value\":\"OK\"},{\"ok\":true,\"value\":1},{\"ok\":true,\"value\":\"1\"},{\"ok\":true,\"value\":1}]"
+  },
+  "batch-failure": {
+    "ts": "WRONGTYPE batch command 0 (LPUSH) failed: WRONGTYPE Operation against a key holding the wrong kind of value; the others still ran\nran",
+    "curl": "\"OK\"\n[{\"ok\":false,\"error\":\"WRONGTYPE Operation against a key holding the wrong kind of value\",\"code\":\"WRONGTYPE\"},{\"ok\":true,\"value\":\"OK\"}]"
+  },
+  "cache-basics": {
+    "ts": "{ total: 42 }\nnull",
+    "curl": "{\"ok\":true}\n{\"hit\":true,\"value\":{\"total\":42}}\n{\"hit\":false,\"value\":null}"
+  },
+  "cache-invalidate": {
+    "ts": "null null",
+    "curl": "{\"ok\":true}\n{\"ok\":true}\n{\"invalidated\":2}\n{\"hit\":false,\"value\":null}"
+  },
+  "queue-add": {
+    "ts": "{ id: 'mxpq40c8-f1o5axb2', deduped: false }\n{ id: 'mxpq40c8-f1o5axb2', deduped: true }",
+    "curl": "{\"id\":\"mxpq408g-co4tqv39\",\"deduped\":false}\n{\"id\":\"mxpq408g-co4tqv39\",\"deduped\":true}"
+  },
+  "queue-work": {
+    "ts": "sending to user@example.com\ncompleted 1",
+    "curl": "{\"jobs\":[{\"id\":\"mxpq40d0-2pdacsc5\",\"queue\":\"emails\",\"data\":{\"to\":\"user@example.com\"},\"priority\":0,\"attempts\":1,\"maxAttempts\":3,\"status\":\"active\",\"runAt\":1797400938708,\"createdAt\":1797400938708,\"startedAt\":1797400938718,\"tenant\":\"acme\"}]}\n{\"ok\":true}\n{\"id\":\"mxpq40d0-2pdacsc5\",\"queue\":\"emails\",\"data\":{\"to\":\"user@example.com\"},\"priority\":0,\"attempts\":1,\"maxAttempts\":3,\"status\":\"completed\",\"runAt\":1797400938708,\"createdAt\":1797400938708,\"startedAt\":1797400938718,\"tenant\":\"acme\"}"
+  },
+  "pubsub-basics": {
+    "ts": "orders { id: 881, status: 'paid' }\nreceivers: 1",
+    "curl": "data: {\"channel\":\"orders\",\"message\":{\"id\":881,\"status\":\"paid\"}}\n\n{\"receivers\":1,\"delivered\":1}"
+  },
+  "ws-basics": {
+    "ts": "PONG",
+    "curl": "HTTP/1.1 101 Switching Protocols"
+  },
+  "recipe-cache": {
+    "ts": "loads: 1\nloads: 2",
+    "curl": "{\"hit\":false,\"value\":null}\n{\"ok\":true}\n{\"hit\":true,\"value\":{\"total\":42}}\n{\"invalidated\":1}\n{\"hit\":false,\"value\":null}"
+  },
+  "recipe-worker": {
+    "ts": "invoice for order 881\ninvoice for order 882\ninvoice for order 883",
+    "curl": "invoice for order 881\n{\"ok\":true}"
+  },
+  "recipe-fanout": {
+    "ts": "dropped the local copy for org 7\nstill cached: false",
+    "curl": "data: {\"channel\":\"settings-changed\",\"message\":{\"orgId\":7}}"
+  },
+  "recipe-lock": {
+    "ts": "server A has the lock: true\nserver B has the lock: false\nbuilding the report",
+    "curl": "\"OK\"\nnull\n1"
+  }
+}
