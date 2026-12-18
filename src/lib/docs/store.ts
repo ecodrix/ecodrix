@@ -236,7 +236,7 @@ const errors: StorePage = {
         [
           "403",
           "`FORBIDDEN`",
-          "Your project is suspended, or a locked key used another `x-tenant-id`.",
+          "Your project is suspended, or a locked key used another `x-tenant-id` (over the WebSocket the message reads `this key is bound to another tenant`).",
           "Suspended: talk to your admin. Locked: use the key's own `x-tenant-id`.",
         ],
         [
